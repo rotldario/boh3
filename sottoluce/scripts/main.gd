@@ -1,0 +1,183 @@
+extends Node2D
+## Titolo, finale e passaggio tra esplorazione e battaglia.
+
+const Overworld := preload("res://scripts/overworld.gd")
+const Battle := preload("res://scripts/battle.gd")
+const Challenge := preload("res://scripts/challenges.gd")
+
+var mode := "titolo"
+var choice := 0
+var world: Node2D
+var battle: Node2D
+var challenge: Node2D
+var t := 0.0
+var spared := false
+var page := 0
+
+
+func _process(delta: float) -> void:
+	t += delta
+	if mode == "titolo":
+		if Input.is_action_just_pressed("su") or Input.is_action_just_pressed("giu"):
+			choice = 1 - choice
+			Game.sfx("move")
+		if Input.is_action_just_pressed("conferma"):
+			Game.sfx("ok")
+			Game.new_game()
+			if choice == 1:
+				Game.load_game()
+			_start_world()
+	elif mode == "fine":
+		if Input.is_action_just_pressed("conferma"):
+			page += 1
+			t = 0.0
+			if page >= _ending().size():
+				mode = "titolo"
+	elif mode == "sconfitta":
+		if Input.is_action_just_pressed("conferma"):
+			mode = "titolo"
+	queue_redraw()
+
+
+func _start_world() -> void:
+	mode = "mondo"
+	world = Overworld.new()
+	world.encounter.connect(_start_battle)
+	world.challenge_requested.connect(_start_challenge)
+	add_child(world)
+	Game.music("mondo")
+
+
+func _start_challenge(id: String) -> void:
+	mode = "minigioco"
+	world.process_mode = Node.PROCESS_MODE_DISABLED
+	world.hide()
+	challenge = Challenge.new()
+	challenge.setup(id)
+	challenge.finished.connect(_end_challenge)
+	add_child(challenge)
+	Game.music("lotta")
+
+
+func _end_challenge(id: String, won: bool) -> void:
+	challenge.queue_free()
+	challenge = null
+	if won:
+		Game.flags["challenge_%s" % id] = true
+		if id == "calcetto":
+			Game.lumen += 25
+			Game.items.append("Biscotto")
+		elif id == "memory":
+			Game.lumen += 40
+			Game.items.append("Zuppa di stelle")
+		elif id == "specchi":
+			Game.lumen += 50
+			Game.gear.append("Ciondolo riflettente")
+		world.after_challenge(id)
+	else:
+		world.say(["La prova non è stata completata.", "Puoi riprovare quando vuoi."])
+	world.process_mode = Node.PROCESS_MODE_INHERIT
+	world.show()
+	mode = "mondo"
+	Game.music("mondo")
+
+
+func _start_battle(id: String, kinds: Array) -> void:
+	mode = "lotta"
+	world.process_mode = Node.PROCESS_MODE_DISABLED
+	world.hide()
+	battle = Battle.new()
+	battle.setup(kinds)
+	battle.finished.connect(_end_battle.bind(id))
+	add_child(battle)
+	Game.music("boss" if id.begins_with("boss") else "lotta")
+
+
+func _end_battle(won: bool, mercy: bool, id: String) -> void:
+	battle.queue_free()
+	if not won:
+		world.queue_free()
+		mode = "sconfitta"
+		Game._music.stop()
+		return
+	for m in Game.party:
+		m.hp = maxi(m.hp, int(m.max / 4.0))
+	Game.flags[id] = true
+	var reward: Dictionary = {"boss_libri": "Stilo stellare", "boss_talpa": "Piccone dorato"}
+	if reward.has(id):
+		Game.gear.append(reward[id])
+	if id == "boss_cuore":
+		Game.items.append("Piuma quieta")
+	if id == "boss":
+		spared = mercy
+		page = 0
+		t = 0.0
+		world.queue_free()
+		mode = "fine"
+		Game.music("mondo")
+		return
+	world.process_mode = Node.PROCESS_MODE_INHERIT
+	world.after_battle(id)
+	world.show()
+	mode = "mondo"
+	Game.music("mondo")
+
+
+func _draw() -> void:
+	if mode == "titolo":
+		draw_rect(Rect2(0, 0, 640, 480), Color("05040c"))
+		draw_circle(Vector2(320, 190), 46 + sin(t * 2.0) * 4.0, Color(1, 0.83, 0.3, 0.18))
+		draw_circle(Vector2(320, 190), 20, Color("ffd34d"))
+		for i in 40:
+			var p := Vector2(fmod(i * 83.0, 640.0), 480.0 - fmod(i * 47.0 + t * 22.0, 480.0))
+			draw_rect(Rect2(p.round(), Vector2(3, 3)), Color(0.6, 0.55, 1, 0.5))
+		for i in 3:
+			Game.hero(self, Vector2(250 + i * 70, 262), ["Bruno", "Nina", "Pix"][i], t * 3.0 + i)
+		Game.text(self, Vector2(202, 100), "SOTTOLUCE", Color.WHITE, 42)
+		for i in 2:
+			var label: String = ["Nuova partita", "Continua"][i]
+			Game.text(self, Vector2(255, 300 + i * 36), label, Color("ffd34d") if i == choice else Color.GRAY, 24)
+		Game.text(self, Vector2(100, 440), "Frecce/WASD: muovi   Z/Invio: conferma   X/Shift: annulla", Color.GRAY, 16)
+	elif mode == "fine":
+		_draw_ending()
+	elif mode == "sconfitta":
+		draw_rect(Rect2(0, 0, 640, 480), Color.BLACK)
+		Game.text(self, Vector2(230, 220), "La luce si spegne...", Color("ff5566"), 24)
+		Game.text(self, Vector2(230, 300), "Z: torna al titolo", Color.GRAY)
+
+
+func _ending() -> Array:
+	var pages: Array = [["Custode", "La torre si riaccende."]]
+	if spared:
+		pages.append(["Custode", "Orsolo: Non ricordavo perché la tenevo accesa."])
+		if Game.diary.size() >= 5:
+			pages.append(["Custode", "Nina gli legge i cinque ricordi, uno alla volta."])
+			pages.append(["Custode", "Orsolo: Tilde... si chiamava Tilde."])
+			pages.append(["Ada", "Tre notti dopo, qualcuno bussa ai piedi della torre."])
+			pages.append(["Ada", "Tilde: Ho visto la luce, papà."])
+			pages.append(["Nina", "FINALE VERO - Niente va perduto, se qualcuno lo racconta."])
+		else:
+			pages.append(["Bruno", "Orsolo non veglierà più da solo: faranno i turni."])
+			pages.append(["Pix", "Mancano ancora dei ricordi: %d/5 trovati." % Game.diary.size()])
+	else:
+		pages.append(["Nina", "Orsolo svanisce. La sua sedia resta vuota."])
+		pages.append(["Pix", "La luce è tornata, ma nessuno sa per chi brillava."])
+	return pages
+
+
+func _draw_ending() -> void:
+	draw_rect(Rect2(0, 0, 640, 480), Color("1b1538"))
+	var pages := _ending()
+	var p: Array = pages[mini(page, pages.size() - 1)]
+	var glow := minf(t, 1.0)
+	for i in 16:
+		var dir := Vector2.from_angle(TAU * i / 16.0 + t * 0.15)
+		draw_line(Vector2(320, 90) + dir * 30.0, Vector2(320, 90) + dir * 400.0, Color(1, 0.83, 0.3, 0.08), 10.0)
+	draw_circle(Vector2(320, 90), 24 + sin(t * 2.0) * 3.0, Color("ffd34d"))
+	if p[0] == "Custode":
+		Game.creature(self, Vector2(320, 300), p[0], t, 3.0)
+	else:
+		Game.hero(self, Vector2(320, 300), p[0], 0.0, 3.0, Color(1, 1, 1, glow))
+	Game.box(self, Rect2(30, 340, 580, 100))
+	Game.paragraph(self, Vector2(52, 376), p[1].substr(0, int(t * 40.0)), 540)
+	Game.text(self, Vector2(540, 466), "Z >", Color.GRAY)

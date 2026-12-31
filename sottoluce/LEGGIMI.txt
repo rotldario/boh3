@@ -1,0 +1,25 @@
+SOTTOLUCE - RPG originale per Godot 4.7.2
+
+Avvio: estrai lo zip, in Godot scegli "Importa", apri project.godot e premi F5.
+
+Comandi: frecce/WASD muovi, Z/Invio conferma, X/Shift annulla/corri/rallenta.
+Gamepad: croce o stick, A conferma, B annulla.
+
+Contenuto: 5 capitoli, 10 creature (4 boss), 28 schemi di schivata, 7 abilità, 3 minigiochi/puzzle di progressione, S-Azioni, attacco a tempo,
+AGISCI/RISPARMIA, schivate, oggetti, cure con TP, salvataggio.
+Pixel art in scripts/art.gd, suoni generati in scripts/game.gd.
+Font VT323 (licenza SIL OFL, vedi font/OFL.txt).
+
+Novità v10: nel Bosco è stata aggiunta una terza prova obbligatoria, "I Riflessi del Bosco". Seleziona i quattro specchi con sinistra/destra e ruotali con Z per guidare il raggio dalla lucciola alla stella. Il completamento apre il sentiero e assegna 50 lumen e il Ciondolo riflettente (+3 DIF).
+
+Novità v9: la Sentinella del Cuore ora combatte con il cuore verde fermo al centro dell’arena. Non devi più schivare muovendoti: ruota lo scudo con ←/→ oppure A/D e orientalo verso i proiettili per respingerli. Le tre fasi usano raffiche provenienti da direzioni diverse; i colpi non bloccati danneggiano il gruppo. Il calcetto e il Memory restano prove obbligatorie della progressione.
+
+Novità v6: ogni area contiene piccoli arredi esaminabili (alberi, vasi, fontane,
+scaffali, cristalli e altri dettagli). In ogni capitolo c'è anche un puzzle a tre
+passaggi: cerca il cartello o l'appunto con Z, leggi l'indizio e attiva gli oggetti
+nell'ordine giusto. I puzzle assegnano lumen e un oggetto. I progressi vengono
+conservati nel normale salvataggio.
+
+Novità v5: C (o Y sul gamepad) apre lo zaino. Armi e armature si equipaggiano
+da lì. La bottega di Oreste vende in cambio di lumen. Cerca i 5 ricordi per
+il finale vero.
