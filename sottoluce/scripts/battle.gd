@@ -949,6 +949,126 @@ func _draw_arena() -> void:
 		draw_set_transform(Vector2.ZERO)
 		return
 	Game.box(self, ARENA, Color("00c040"))
-	f
+	for l in lasers:
+		_draw_laser(l)
+	if invuln <= 0.0 or fmod(t, 0.2) < 0.1:
+		_draw_cursor(soul)
+	if foe_kind == "Sentinella del Cuore":
+		_draw_sentinel_shield()
+	for b in bullets:
+		if ARENA.grow(40).has_point(b.p):
+			if b.kind == "geyser" and b.age < 0.7:
+				draw_rect(Rect2(b.p.x - 7, ARENA.position.y + 2, 14, ARENA.size.y - 4), Color(1, 0.2, 0.2, 0.18))
+			_draw_bullet(b)
 
-... [Content truncated]
+
+func _draw_sentinel_shield() -> void:
+	var forward: Vector2 = Vector2.from_angle(sentinel_shield_angle)
+	var start_angle: float = sentinel_shield_angle - SENTINEL_SHIELD_HALF_ARC
+	var end_angle: float = sentinel_shield_angle + SENTINEL_SHIELD_HALF_ARC
+	# Arco spesso e luminoso: la sua direzione indica il lato che intercetta i dardi.
+	draw_arc(soul, 23.0, start_angle, end_angle, 18, Color("246b91"), 11.0)
+	draw_arc(soul, 23.0, start_angle, end_angle, 18, Color("8cecff"), 5.0)
+	draw_line(soul + forward * 13.0, soul + forward * 30.0, Color("e8fbff"), 3.0)
+
+
+func _draw_laser(l: Dictionary) -> void:
+	var from := Vector2(ARENA.position.x, l.at) if l.flat else Vector2(l.at, ARENA.position.y)
+	var to := Vector2(ARENA.end.x, l.at) if l.flat else Vector2(l.at, ARENA.end.y)
+	var web := foe_kind == "Ragno"
+	var col := Color.WHITE if web else Color("ffd34d")
+	if l.age < 0.8:
+		draw_line(from, to, Color(1, 0.3, 0.3, 0.45), 2.0)
+		return
+	if not web:
+		draw_line(from, to, col, 14.0)
+		draw_line(from, to, Color.WHITE, 6.0)
+		return
+	# Filo di ragnatela: due fili intrecciati con nodi.
+	var side := Vector2(0, 6) if l.flat else Vector2(6, 0)
+	var prev_a := from
+	var prev_b := from
+	for i in range(1, 13):
+		var q := from.lerp(to, i / 12.0)
+		var k := 1.0 if i % 2 == 0 else -1.0
+		draw_line(prev_a, q + side * k, col, 2.0)
+		draw_line(prev_b, q - side * k, col, 2.0)
+		draw_circle(q, 2.0, col)
+		prev_a = q + side * k
+		prev_b = q - side * k
+
+
+func _poly(points: Array, col: Color) -> void:
+	draw_colored_polygon(PackedVector2Array(points), col)
+
+
+func _draw_bullet(b: Dictionary) -> void:
+	var blue: bool = b.kind == "azzurro"
+	var v: Vector2 = b.v
+	var heading := v.angle() if v != Vector2.ZERO else PI / 2.0
+	var spin: float = t * 7.0 + b.p.x * 0.05
+	var who_: String = b.who
+	var angle := 0.0
+	match who_:
+		"Goccia", "Pipistrello": angle = heading - PI / 2.0
+		"Talpone", "Tomo", "Archivista": angle = spin
+		"Ragno", "Custode": angle = spin * 0.3
+		"Sentinella del Cuore": angle = heading - PI / 2.0
+	var pulse := 1.0
+	if b.kind == "bomba":
+		pulse = 1.0 + 0.25 * absf(sin(b.age * 14.0))
+		draw_arc(b.p, 12.0 * pulse, 0, TAU, 20, Color("ff5533"), 1.5)
+	elif b.kind == "segue":
+		draw_arc(b.p, 11.0, 0, TAU, 20, Color("ff66aa"), 1.5)
+	var tint := func(c: Color) -> Color: return Color("33ccff") if blue else c
+	draw_set_transform(b.p, angle, Vector2(pulse, pulse))
+	match who_:
+		"Goccia": # goccia d'inchiostro
+			draw_circle(Vector2(0, 2), 5, tint.call(Color("6f7bff")))
+			_poly([Vector2(-4.5, 0), Vector2(0, -11), Vector2(4.5, 0)], tint.call(Color("6f7bff")))
+			draw_circle(Vector2(-2, 1), 1.5, Color.WHITE)
+		"Falena": # farfalline di polvere
+			var w := 7.0 + sin(t * 20.0 + b.p.y) * 2.0
+			for d in [-1.0, 1.0]:
+				_poly([Vector2.ZERO, Vector2(d * w, -7), Vector2(d * w * 0.8, 5)], tint.call(Color("d9c58c")))
+			draw_line(Vector2(0, -5), Vector2(0, 5), Color("8a7440"), 3.0)
+		"Tomo": # pagine strappate
+			_poly([Vector2(-6, -7), Vector2(3, -7), Vector2(6, -4), Vector2(6, 7), Vector2(-6, 7)], tint.call(Color("f0e6c8")))
+			for y in [-3.0, 0.0, 3.0]:
+				draw_line(Vector2(-4, y), Vector2(4, y), Color("4a3b2a"), 1.0)
+		"Archivista": # libri volanti
+			draw_rect(Rect2(-7, -6, 14, 12), tint.call(Color("c04050")))
+			draw_rect(Rect2(-4, -4, 10, 8), Color("f0e6c8"))
+			draw_rect(Rect2(-7, -6, 4, 12), tint.call(Color("8a2533")))
+		"Ragno": # ragnatele
+			var col: Color = tint.call(Color("e8e8ff"))
+			for i in 6:
+				var a1 := Vector2.from_angle(TAU * i / 6.0)
+				var a2 := Vector2.from_angle(TAU * (i + 1) / 6.0)
+				draw_line(Vector2.ZERO, a1 * 9.0, col, 1.0)
+				draw_line(a1 * 8.0, a2 * 8.0, col, 1.0)
+				draw_line(a1 * 4.0, a2 * 4.0, col, 1.0)
+		"Candelotto": # fiammelle
+			var f := sin(t * 18.0 + b.p.x) * 2.0
+			draw_circle(Vector2(0, 2), 6, tint.call(Color("ff6a1a")))
+			_poly([Vector2(-5.5, 0), Vector2(f, -13), Vector2(5.5, 0)], tint.call(Color("ff6a1a")))
+			draw_circle(Vector2(0, 3), 3, Color("ffe36b"))
+		"Pipistrello": # zanne
+			draw_rect(Rect2(-7, -8, 14, 4), tint.call(Color("c0304a")))
+			for d in [-1.0, 1.0]:
+				_poly([Vector2(d * 7, -5), Vector2(d * 1.5, -5), Vector2(d * 3.5, 9)], tint.call(Color.WHITE))
+		"Sentinella del Cuore": # dardi a forma di lancia
+			_poly([Vector2(0, -13), Vector2(5, -2), Vector2(2, 8), Vector2(-2, 8), Vector2(-5, -2)], tint.call(Color("ff5d68")))
+			draw_line(Vector2(0, 4), Vector2(0, 12), Color("e8e8f4"), 2.0)
+			draw_line(Vector2(-4, 8), Vector2(4, 8), Color("e8e8f4"), 2.0)
+		"Talpone": # pale
+			draw_line(Vector2(0, -10), Vector2(0, 2), tint.call(Color("b07a45")), 3.0)
+			draw_line(Vector2(-4, -10), Vector2(4, -10), tint.call(Color("b07a45")), 3.0)
+			_poly([Vector2(-6, 1), Vector2(6, 1), Vector2(5, 7), Vector2(0, 11), Vector2(-5, 7)], tint.call(Color("c7ced8")))
+		_: # Custode: stelle di cera spenta
+			var star: Array = []
+			for i in 8:
+				star.append(Vector2.from_angle(TAU * i / 8.0) * (9.0 if i % 2 == 0 else 3.0))
+			_poly(star, tint.call(Color("ffd34d")))
+			draw_circle(Vector2.ZERO, 2.5, Color("5a3a8a"))
+	draw_set_transform(Vector2.ZERO)
