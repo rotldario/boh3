@@ -40,6 +40,7 @@ const SPRITES := {
 	"Custode": [".........Y", "......YYYY", "....YY....", "...Y.PPPPP", "...YPPkkkk", "...YPkkkkk", "....PkkwYk", "....PkkkYk",
 		"....PPkkkk", "...PPPPcCc", "..PPPPPPcC", ".PPPIPPPPc", ".PIPPPPyPP", "ssIPPPPPPP", "ssIPPPPyPP", ".IIPPPPPPP", ".IPPPPPPPP", "IIIIIIIIII"],
 	"Sentinella del Cuore": ["....aaaaaa", "...aAAAAAA", "..aAAkkAAA", ".aAAaYYaAA", ".aAayyyYAA", ".aAyywyyAA", "..aAyyyyA.", "...aYYYaa.", "...NNaaNN.", "..NNNaaNN.", "..NaaaaaN.", "...NNaaNN.", "...NaaNN..", "..NNNNNN..", ".NNNNNNNN.", "NNNNNNNNNN", "..NNNNNN..", "...NNNN..."],
+	"Lucciola": ["........", "...kk...", "..keek..", ".kkkkkk.", ".kaaaak.", "kaayyaak", "kayyyyak", "kayYyyak", "kayyyyak", "kaayyaak", ".kyyyyk.", ".kkyykk.", "..kkkk..", "...kk...", "........", "........", "........", "........"],
 }
 
 const ICONS := {
