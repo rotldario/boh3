@@ -1,14 +1,22 @@
-SOTTOLUCE - RPG originale per Godot 4.7.2
+Correzione v11.1: ripristinate le funzioni finali di disegno di overworld.gd (pavimento, muri e ombreggiatura), mancanti nel pacchetto precedente. Questo risolve l’errore di parsing che impediva il preload di Overworld in main.gd.
+
+SOTTOLUCE - RPG originale per Godot 4.7.2 (v14)
 
 Avvio: estrai lo zip, in Godot scegli "Importa", apri project.godot e premi F5.
 
 Comandi: frecce/WASD muovi, Z/Invio conferma, X/Shift annulla/corri/rallenta.
 Gamepad: croce o stick, A conferma, B annulla.
 
-Contenuto: 5 capitoli, 10 creature (4 boss), 28 schemi di schivata, 7 abilità, 3 minigiochi/puzzle di progressione, S-Azioni, attacco a tempo,
+Contenuto: 5 capitoli di storia + 1 area epilogo + 1 zona post-game, 10 creature (4 boss), 28 schemi di schivata, 7 abilità, 4 minigiochi (3 di progressione e uno facoltativo), S-Azioni, attacco a tempo,
 AGISCI/RISPARMIA, schivate, oggetti, cure con TP, salvataggio.
 Pixel art in scripts/art.gd, suoni generati in scripts/game.gd.
 Font VT323 (licenza SIL OFL, vedi font/OFL.txt).
+
+Novità v14: sbloccabile dopo aver ottenuto il Mantello dell'alba, il nuovo post-game porta all'Osservatorio delle Radici. Parla con la Radice antica, raccogli tre echi e torna da lei per ottenere l'Anello delle voci (DIF +10) e 100 lumen. Ogni eco assegna inoltre 15 lumen; raccolta, missione e ricompensa vengono salvate automaticamente. Il sentiero collega l'Osservatorio al Giardino dell'alba e non cambia la progressione della storia principale.
+
+Novità v13: dopo aver sconfitto il Custode e letto le pagine del finale, si apre il Giardino dell'Alba. È una sesta area esplorabile con Tilde e Orsolo, un laghetto, alberi e arredi esaminabili. Raccogli i tre petali luminosi e riportali a Tilde per ottenere il Mantello dell'alba (DIF +8) e 75 lumen. L'area e la missione vengono salvate automaticamente; puoi tornare alla Torre Spenta dall'uscita a sinistra.
+
+Novità v12: missione secondaria "Il Giardino delle lucciole": raccogli un seme luminoso in ciascuna delle cinque aree. Il contatore resta visibile durante l'esplorazione e ogni raccolta viene salvata automaticamente. Con tutti e cinque ottieni l'Amuleto delle lucciole (DIF +5) e 60 lumen.
 
 Novità v11: nel quarto capitolo è comparsa una prova facoltativa, "Le Lanterne del Profondo". Memorizza la sequenza con cui si accendono le cinque lanterne e ripetila per cinque round: seleziona con sinistra/destra e accendi con Z. La vittoria assegna 45 lumen e un Pane caldo.
 

@@ -17,6 +17,8 @@ const SPRITES := {
 		"..cceccc", "...ccccc", "..pppyyy", ".ppppppy", ".cpppppp", "..PppppP", "..PPPPPP", "....cc..", "...PPP..", "........"],
 	"Ada": ["........", "....aaaa", "...aaaaa", "..aaaaaa", "..aassss", "..asssss", "..aseess", "..assssr",
 		"...GGccc", "..gggGcc", ".gggggcc", ".sgggccc", ".sgggccc", "..gggccc", "..GGGGGG", "..GGGGGG", "...NNN..", "........"],
+	"Tilde": ["....pppp", "...ppppp", "..pppppp", "..ppssss", "..pssess", "..psssss", "...ccccc", "..cYcccc",
+		".ccYYccc", ".ccccccc", "..cccccY", "...ccccc", "...ccccc", "..YYYYYY", "..YNNYY.", "...NNN..", "...NN...", "........"],
 	"Oreste": ["........", "...NNNNN", "..NNNNNN", ".NNNNNNN", "..ssssss", "..ssesss", "..ssesss", "..NNNNNN",
 		"..yNNNNN", ".rrrwwww", "rrrrwwww", "srrrwwww", "srRrwwww", "..RRwwww", "..RRRRRR", "..NNNN..", ".NNNNN..", "........"],
 	"Goccia": [".........i", ".........i", "........ii", ".......iii", "......iiii", ".....iiiii", "....iiiiii", "...iiwiiii",

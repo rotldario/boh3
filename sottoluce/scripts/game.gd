@@ -30,6 +30,9 @@ const GEAR := {
 	"Corazza di rame": {"slot": "armatura", "who": "Bruno", "val": 7, "prezzo": 190},
 	"Veste dei ricordi": {"slot": "armatura", "who": "", "val": 7, "prezzo": 300},
 	"Ciondolo riflettente": {"slot": "armatura", "who": "", "val": 3, "prezzo": 145},
+	"Amuleto delle lucciole": {"slot": "armatura", "who": "", "val": 5, "prezzo": 0},
+	"Mantello dell'alba": {"slot": "armatura", "who": "", "val": 8, "prezzo": 0},
+	"Anello delle voci": {"slot": "armatura", "who": "", "val": 10, "prezzo": 0},
 }
 
 var party: Array = []
@@ -203,6 +206,7 @@ func music(kind: String) -> void:
 		"mondo": [[0, 4, 7, 12, 7, 4, 2, 5, 9, 14, 9, 5, -3, 0, 4, 9, 4, 0], 0.24],
 		"lotta": [[0, 0, 12, 0, 7, 0, 10, 8, -2, -2, 10, -2, 5, -2, 8, 7], 0.13],
 		"boss": [[0, 1, 0, 7, 0, 1, 0, 8, -4, -3, -4, 3, -5, -4, -5, 2], 0.11],
+		"alba": [[0, 4, 7, 11, 7, 4, 2, 6, 9, 14, 9, 6, 0, 3, 7, 12, 7, 3], 0.26],
 	}
 	var d := PackedByteArray()
 	for note in tunes[kind][0]:

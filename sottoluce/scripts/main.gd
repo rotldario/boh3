@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 			page += 1
 			t = 0.0
 			if page >= _ending().size():
-				mode = "titolo"
+				_enter_epilogue()
 	elif mode == "sconfitta":
 		if Input.is_action_just_pressed("conferma"):
 			mode = "titolo"
@@ -45,7 +45,17 @@ func _start_world() -> void:
 	world.encounter.connect(_start_battle)
 	world.challenge_requested.connect(_start_challenge)
 	add_child(world)
-	Game.music("mondo")
+	Game.music("alba" if Game.room >= 5 else "mondo")
+
+
+func _enter_epilogue() -> void:
+	# La sesta area diventa disponibile solo dopo aver visto il finale.
+	Game.flags["epilogo_sbloccato"] = true
+	Game.room = 5
+	Game.pos = Vector2(72, 260)
+	Game.heal_all()
+	Game.save_game()
+	_start_world()
 
 
 func _start_challenge(id: String) -> void:
