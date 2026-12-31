@@ -188,6 +188,8 @@ func _things() -> Array:
 		list.append({"type": "challenge", "id": "specchi", "at": Vector2(540, 300)})
 	elif Game.room == 2:
 		list.append({"type": "challenge", "id": "memory", "at": Vector2(175, 395)})
+	elif Game.room == 3:
+		list.append({"type": "challenge", "id": "lanterne", "at": Vector2(540, 300)})
 	if Game.room in [2, 4]:
 		list.append({"type": "oreste", "at": Vector2(100, 420)})
 	for prop in SCENERY[Game.room]:
@@ -395,6 +397,8 @@ func after_challenge(id: String) -> void:
 		say(["Pix: Tutte le coppie sono tornate al loro posto!", "Ottenete 40 lumen e una Zuppa di stelle."])
 	elif id == "specchi":
 		say(["La lucciola si posa sullo specchio centrale.", "Il sentiero nel bosco si illumina: ora potete proseguire!", "Ottenete 50 lumen e il Ciondolo riflettente."])
+	elif id == "lanterne":
+		say(["Le lanterne del Profondo si riaccendono una dopo l'altra.", "Ottenete 45 lumen e un Pane caldo."])
 
 
 func _open_menu(shop: bool) -> void:
@@ -653,50 +657,6 @@ func _draw_dialog() -> void:
 		draw_rect(Rect2(580, 438 + sin(t * 6.0) * 3.0, 10, 10), Color("ffd34d"))
 
 
-func _draw_floor(base: Color) -> void:
-	draw_rect(Rect2(0, 0, 640, 480), base.darkened(0.45))
-	# Piastrelle con variazioni fisse (niente sfarfallio).
-	for x in range(0, 640, 32):
-		for y in range(80, 480, 32):
-			var n := absi(x * 7 + y * 13 + Game.room * 31) / 32 % 5
-			var path: bool = y >= 240 and y < 304
-			var col := base.lightened((0.14 if path else 0.02) + n * 0.012)
-			draw_rect(Rect2(x + 1, y + 1, 30, 30), col)
-			if n == 0:
-				draw_rect(Rect2(x + 8, y + 20, 4, 4), col.lightened(0.15))
-				draw_rect(Rect2(x + 20, y + 8, 4, 4), col.darkened(0.2))
-	# Parete di fondo con decorazioni diverse per area.
-	for x in range(0, 640, 48):
-		var p := Vector2(x + 24, 78)
-		draw_rect(Rect2(x, 52, 46, 28), base.lightened(0.18))
-		match Game.room:
-			1:
-				draw_rect(Rect2(p.x - 4, p.y - 26, 8, 26), Color("2b1d1a"))
-				draw_colored_polygon(PackedVector2Array([p + Vector2(-20, -16), p + Vector2(0, -56), p + Vector2(20, -16)]), Color("1f5a55"))
-			2:
-				for i in 7:
-					draw_rect(Rect2(x + 4 + i * 6, 56, 4, 20), [Color("8a2533"), Color("2269b8"), Color("3f6b45")][(i + x / 48) % 3])
-			3:
-				draw_colored_polygon(PackedVector2Array([p + Vector2(-10, 0), p + Vector2(0, -24 - x % 96 / 6), p + Vector2(10, 0)]), Color("c9823a"))
-			_:
-				draw_rect(Rect2(p.x - 3, p.y - 22, 6, 18), Color("f0e6c8"))
-				draw_circle(p + Vector2(0, -26), 4.0 + sin(t * 8.0 + x) * 1.0, Color("ff8a2a") if Game.room == 0 else Color("7a62c8"))
+func _draw_floor(base: Color) -> v
 
-
-func _draw_wall(w: Rect2, base: Color) -> void:
-	draw_rect(w.grow(3), Color("0b0714"))
-	draw_rect(w, base.lightened(0.22))
-	for y in range(int(w.position.y) + 18, int(w.end.y), 14):
-		draw_line(Vector2(w.position.x, y), Vector2(w.end.x, y), base.darkened(0.2), 2.0)
-		for x in range(int(w.position.x) + (10 if y % 28 < 14 else 24), int(w.end.x), 28):
-			draw_line(Vector2(x, y), Vector2(x, minf(y + 14, w.end.y)), base.darkened(0.2), 2.0)
-	draw_rect(Rect2(w.position, Vector2(w.size.x, 16)), base.lightened(0.45))
-
-
-func _draw_shade() -> void:
-	# Penombra ai bordi e scintille che salgono.
-	for i in 6:
-		draw_rect(Rect2(i * 8, i * 8, 640 - i * 16, 480 - i * 16), Color(0, 0, 0, 0.09), false, 8.0)
-	for i in 24:
-		var p := Vector2(fmod(i * 97.0 + sin(t + i) * 14.0, 640.0), 480.0 - fmod(i * 53.0 + t * 16.0, 440.0))
-		draw_rect(Rect2(p.round(), Vector2(3, 3)), Color(1, 0.85, 0.45, 0.45) if Game.room == 0 else Color(0.6, 0.55, 1, 0.35))
+... [Content truncated]

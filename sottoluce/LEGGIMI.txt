@@ -10,6 +10,8 @@ AGISCI/RISPARMIA, schivate, oggetti, cure con TP, salvataggio.
 Pixel art in scripts/art.gd, suoni generati in scripts/game.gd.
 Font VT323 (licenza SIL OFL, vedi font/OFL.txt).
 
+Novità v11: nel quarto capitolo è comparsa una prova facoltativa, "Le Lanterne del Profondo". Memorizza la sequenza con cui si accendono le cinque lanterne e ripetila per cinque round: seleziona con sinistra/destra e accendi con Z. La vittoria assegna 45 lumen e un Pane caldo.
+
 Novità v10: nel Bosco è stata aggiunta una terza prova obbligatoria, "I Riflessi del Bosco". Seleziona i quattro specchi con sinistra/destra e ruotali con Z per guidare il raggio dalla lucciola alla stella. Il completamento apre il sentiero e assegna 50 lumen e il Ciondolo riflettente (+3 DIF).
 
 Novità v9: la Sentinella del Cuore ora combatte con il cuore verde fermo al centro dell’arena. Non devi più schivare muovendoti: ruota lo scudo con ←/→ oppure A/D e orientalo verso i proiettili per respingerli. Le tre fasi usano raffiche provenienti da direzioni diverse; i colpi non bloccati danneggiano il gruppo. Il calcetto e il Memory restano prove obbligatorie della progressione.

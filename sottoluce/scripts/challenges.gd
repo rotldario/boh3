@@ -42,6 +42,17 @@ var mirror_selected: int = 0
 var beam_cells: Array[Vector2i] = []
 
 
+# Lanterne
+var lantern_seq: Array = []
+var lantern_round := 0
+var lantern_step := 0
+var lantern_cursor := 0
+var lantern_phase := "wait"
+var lantern_timer := 0.0
+var lantern_flash := -1
+var lantern_flash_timer := 0.0
+
+
 func setup(id: String) -> void:
 	challenge_id = id
 	if id == "calcetto":
@@ -60,6 +71,9 @@ func setup(id: String) -> void:
 	elif id == "specchi":
 		mode = "mirrors"
 		_setup_mirrors()
+	elif id == "lanterne":
+		mode = "lanterne"
+		_setup_lanterns()
 	else:
 		mode = "result"
 		won = false
@@ -111,6 +125,8 @@ func _process(delta: float) -> void:
 		_process_memory(delta)
 	elif mode == "mirrors":
 		_process_mirrors()
+	elif mode == "lanterne":
+		_process_lantern(delta)
 
 
 func _process_soccer(delta: float) -> void:
@@ -276,6 +292,8 @@ func _draw() -> void:
 		_draw_memory()
 	elif mode == "mirrors":
 		_draw_mirrors()
+	elif mode == "lanterne":
+		_draw_lantern()
 	else:
 		_draw_result()
 
@@ -389,3 +407,106 @@ func _draw_result() -> void:
 	else:
 		Game.text(self, Vector2(100, 242), info_message, Color.WHITE, 18)
 	Game.text(self, Vector2(100, 292), "Premi Z per tornare all'esplorazione.", Color("b9b9c9"), 17)
+
+
+func _setup_lanterns() -> void:
+	lantern_seq = []
+	lantern_round = 0
+	lantern_step = 0
+	lantern_cursor = 0
+	lantern_phase = "wait"
+	lantern_flash = -1
+	lantern_flash_timer = 0.0
+	lantern_timer = 0.9
+	info_message = "Osserva la sequenza di lanterne, poi ripetila."
+
+
+func _lantern_next_round() -> void:
+	lantern_round += 1
+	lantern_seq.append(randi() % 5)
+	lantern_step = 0
+	lantern_phase = "show"
+	lantern_flash = -1
+	lantern_flash_timer = 0.0
+	lantern_timer = 1.2
+	info_message = "Round %d di 5: guarda la sequenza." % lantern_round
+
+
+func _process_lantern(delta: float) -> void:
+	if lantern_flash_timer > 0.0:
+		lantern_flash_timer -= delta
+		if lantern_flash_timer <= 0.0:
+			lantern_flash = -1
+	if lantern_phase == "wait":
+		lantern_timer -= delta
+		if lantern_timer <= 0.0:
+			if lantern_round >= 5:
+				won = true
+				mode = "result"
+				info_message = "Tutte le lanterne brillano di nuovo!"
+				Game.sfx("win")
+			else:
+				_lantern_next_round()
+		return
+	if lantern_phase == "show":
+		if lantern_flash_timer > 0.0:
+			return
+		lantern_timer -= delta
+		if lantern_timer <= 0.0:
+			if lantern_step < lantern_seq.size():
+				lantern_flash = int(lantern_seq[lantern_step])
+				lantern_flash_timer = 0.45
+				lantern_step += 1
+				Game.sfx("move")
+			else:
+				lantern_step = 0
+				lantern_phase = "input"
+				info_message = "Ora tocca a te: seleziona con sinistra/destra e premi Z."
+		return
+	if Input.is_action_just_pressed("sinistra"):
+		lantern_cursor = posmod(lantern_cursor - 1, 5)
+		Game.sfx("move")
+	elif Input.is_action_just_pressed("destra"):
+		lantern_cursor = posmod(lantern_cursor + 1, 5)
+		Game.sfx("move")
+	elif Input.is_action_just_pressed("conferma"):
+		Game.sfx("ok")
+		if lantern_cursor == int(lantern_seq[lantern_step]):
+			lantern_flash = lantern_cursor
+			lantern_flash_timer = 0.3
+			lantern_step += 1
+			if lantern_step >= lantern_seq.size():
+				lantern_phase = "wait"
+				lantern_timer = 1.0
+				info_message = "Sequenza completa! Preparati al round successivo..."
+			else:
+				info_message = "Giusto! Ancora %d." % (lantern_seq.size() - lantern_step)
+		else:
+			lantern_phase = "show"
+			lantern_step = 0
+			lantern_timer = 1.2
+			info_message = "Lanterna sbagliata: riguarda la sequenza."
+
+
+func _draw_lantern() -> void:
+	draw_rect(Rect2(0, 0, 640, 480), Color("0b0a16"))
+	for i in 36:
+		var p: Vector2 = Vector2(fposmod(i * 71.0, 640.0), fposmod(i * 43.0, 480.0))
+		draw_circle(p, 1.5, Color(0.6, 0.6, 0.9, 0.35))
+	Game.box(self, Rect2(24, 15, 592, 58), Color("7d86b8"))
+	Game.text(self, Vector2(43, 42), "LE LANTERNE DEL PROFONDO", Color("ffe36b"), 24)
+	Game.text(self, Vector2(43, 62), "Memorizza la sequenza e ripetila.", Color.WHITE, 15)
+	for i in 5:
+		var center := Vector2(140 + i * 90.0, 235)
+		var lit := lantern_flash == i or (lantern_phase == "input" and lantern_cursor == i and int(t * 3.0) % 2 == 0)
+		draw_circle(center + Vector2(0, 6), 26.0, Color(0, 0, 0, 0.3))
+		draw_circle(center, 22.0, Color("ffe36b") if lantern_flash == i else Color("3a3a55"))
+		if lit and lantern_flash != i:
+			draw_circle(center, 22.0, Color(1.0, 0.9, 0.4, 0.25))
+		draw_rect(Rect2(center - Vector2(6, 46), Vector2(12, 24)), Color("5a4a33"))
+		draw_line(center + Vector2(0, -46), center + Vector2(0, -70), Color("8d8d9e"), 3.0)
+		if lantern_phase == "input" and lantern_cursor == i:
+			draw_circle(center + Vector2(0, -84), 6.0 + sin(t * 6.0) * 2.0, Color("ffe36b"))
+		Game.text(self, center + Vector2(-4, 40), str(i + 1), Color("fff0c4"), 13)
+	Game.text(self, Vector2(42, 405), info_message, Color("e0e0f4"), 16)
+	Game.text(self, Vector2(42, 441), "Sinistra/Destra: scegli lanterna   Z: accendi   X: interrompi", Color("9a9ab5"), 14)

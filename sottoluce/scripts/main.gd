@@ -73,6 +73,9 @@ func _end_challenge(id: String, won: bool) -> void:
 		elif id == "specchi":
 			Game.lumen += 50
 			Game.gear.append("Ciondolo riflettente")
+		elif id == "lanterne":
+			Game.lumen += 45
+			Game.items.append("Pane caldo")
 		world.after_challenge(id)
 	else:
 		world.say(["La prova non è stata completata.", "Puoi riprovare quando vuoi."])
