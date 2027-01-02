@@ -101,8 +101,11 @@ var count := 0
 
 
 func setup(kinds: Array) -> void:
+	# In Nuova Partita+ i nemici hanno più PV a ogni ciclo.
+	var boost := 1.0 + 0.25 * float(Game.ngplus)
 	for k in kinds:
-		enemies.append({"kind": k, "hp": STATS[k].hp, "max": STATS[k].hp, "mercy": 0})
+		var hp := int(round(STATS[k].hp * boost))
+		enemies.append({"kind": k, "hp": hp, "max": hp, "mercy": 0})
 	if kinds.has("Sentinella del Cuore"):
 		ARENA = Rect2(254, 145, 132, 132)
 
@@ -548,11 +551,11 @@ func _start_dodge() -> void:
 		else:
 			next_pattern = "cuore_spirale" if turn % 2 == 1 else "cuore_inseguitori"
 		_begin(next_pattern)
-		hit_power = info.atk + boss_phase * 2
+		hit_power = info.atk + boss_phase * 2 + 4 * Game.ngplus
 		speech = "Sentinella · FASE %d: punta lo scudo verso i dardi!" % boss_phase
 	else:
 		_begin(next_pattern)
-		hit_power = info.atk
+		hit_power = info.atk + 4 * Game.ngplus
 		speech = "%s: «%s»" % [foe.kind, info.say]
 
 

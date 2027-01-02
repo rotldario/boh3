@@ -104,6 +104,9 @@ var audio_volume := 1.0
 var difficulty := 1
 const DIFFICULTY_NAMES := ["Facile", "Normale", "Difficile"]
 const DAMAGE_SCALE := [0.6, 1.0, 1.35]
+## Cicli di Nuova Partita+ completati e sblocco della modalità.
+var ngplus := 0
+var ngplus_unlocked := false
 
 
 func _ready() -> void:
@@ -146,6 +149,7 @@ func _load_difficulty() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		difficulty = clampi(int(cfg.get_value("gioco", "difficolta", 1)), 0, 2)
+		ngplus_unlocked = bool(cfg.get_value("gioco", "ngplus_sbloccato", false))
 
 
 func set_difficulty(value: int) -> bool:
@@ -153,10 +157,19 @@ func set_difficulty(value: int) -> bool:
 	return _save_settings()
 
 
+## Sblocca (una sola volta) la Nuova Partita+ dopo il finale.
+func unlock_ngplus() -> void:
+	if ngplus_unlocked:
+		return
+	ngplus_unlocked = true
+	_save_settings()
+
+
 func _save_settings() -> bool:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "volume", audio_volume)
 	cfg.set_value("gioco", "difficolta", difficulty)
+	cfg.set_value("gioco", "ngplus_sbloccato", ngplus_unlocked)
 	return cfg.save(SETTINGS_PATH) == OK
 
 
@@ -174,18 +187,23 @@ func set_audio_volume(value: float) -> bool:
 	return _save_settings()
 
 
-func new_game() -> void:
+func new_game(keep := false) -> void:
+	# In Nuova Partita+ si conservano equipaggiamento, metà dei lumen e il ciclo.
+	var kept_gear: Array = gear if keep else []
+	var kept_lumen := int(lumen / 2.0) if keep else 0
+	var cycles := ngplus + 1 if keep else 0
 	party = [
 		_member("Nina", Color("4fd8ff"), 90, 12, ["Parla", "Analizza"]),
 		_member("Bruno", Color("ffb347"), 120, 15, ["Sorridi"]),
 	]
 	items = ["Biscotto", "Biscotto", "Minestra", "Tè di luna"]
-	gear = []
+	gear = kept_gear
 	diary = []
-	lumen = 30
+	lumen = 30 + kept_lumen
 	flags = {}
 	room = 0
 	pos = Vector2(120, 260)
+	ngplus = cycles
 
 
 func _member(n: String, c: Color, hp: int, atk: int, acts: Array) -> Dictionary:
@@ -251,6 +269,7 @@ func save_game() -> bool:
 	cfg.set_value("s", "gear", gear)
 	cfg.set_value("s", "diary", diary)
 	cfg.set_value("s", "lumen", lumen)
+	cfg.set_value("s", "ngplus", ngplus)
 	return cfg.save(SAVE_PATH) == OK
 
 
@@ -266,6 +285,7 @@ func load_game() -> bool:
 	gear = cfg.get_value("s", "gear", [])
 	diary = cfg.get_value("s", "diary", [])
 	lumen = cfg.get_value("s", "lumen", 0)
+	ngplus = maxi(int(cfg.get_value("s", "ngplus", 0)), 0)
 	return true
 
 

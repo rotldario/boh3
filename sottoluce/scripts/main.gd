@@ -26,13 +26,17 @@ func _process(delta: float) -> void:
 	if mode == "titolo":
 		if Input.is_action_just_pressed("su") or Input.is_action_just_pressed("giu"):
 			var direction := int(Input.is_action_just_pressed("giu")) - int(Input.is_action_just_pressed("su"))
-			choice = posmod(choice + direction, 3)
+			choice = posmod(choice + direction, 4 if Game.ngplus_unlocked else 3)
 			Game.sfx("move")
 		if Input.is_action_just_pressed("conferma"):
-			if choice == 2:
+			if choice == (3 if Game.ngplus_unlocked else 2):
 				options_note = ""
 				options_row = 0
 				mode = "opzioni"
+			elif Game.ngplus_unlocked and choice == 2:
+				Game.sfx("ok")
+				Game.new_game(true)
+				_start_world()
 			else:
 				Game.sfx("ok")
 				Game.new_game()
@@ -182,6 +186,7 @@ func _end_battle(won: bool, mercy: bool, id: String) -> void:
 	if id == "boss_cuore":
 		Game.items.append("Piuma quieta")
 	if id == "boss":
+		Game.unlock_ngplus()
 		spared = mercy
 		page = 0
 		t = 0.0
@@ -207,8 +212,11 @@ func _draw() -> void:
 		for i in 3:
 			Game.hero(self, Vector2(250 + i * 70, 262), ["Bruno", "Nina", "Pix"][i], t * 3.0 + i)
 		Game.text(self, Vector2(202, 100), "SOTTOLUCE", Color.WHITE, 42)
-		for i in 3:
-			var label: String = ["Nuova partita", "Continua", "Opzioni"][i]
+		var labels: Array = ["Nuova partita", "Continua", "Opzioni"]
+		if Game.ngplus_unlocked:
+			labels.insert(2, "Nuova partita+ · ciclo %d" % (Game.ngplus + 1))
+		for i in labels.size():
+			var label: String = labels[i]
 			Game.text(self, Vector2(255, 292 + i * 34), label, Color("ffd34d") if i == choice else Color.GRAY, 22)
 		Game.text(self, Vector2(100, 440), "Frecce/WASD: muovi   Z/Invio: conferma   X/Shift: annulla", Color.GRAY, 16)
 	elif mode == "opzioni":

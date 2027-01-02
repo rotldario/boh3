@@ -1,6 +1,6 @@
 Correzione v11.1: ripristinate le funzioni finali di disegno di overworld.gd (pavimento, muri e ombreggiatura), mancanti nel pacchetto precedente. Questo risolve l’errore di parsing che impediva il preload di Overworld in main.gd.
 
-SOTTOLUCE - RPG originale per Godot 4.7.2 (v26)
+SOTTOLUCE - RPG originale per Godot 4.7.2 (v44)
 
 Avvio: estrai lo zip, in Godot scegli "Importa", apri project.godot e premi F5.
 
@@ -106,3 +106,8 @@ Novità v42: costruita una casetta per la bottega di Oreste nella Piazza dei Lum
 Novità v43: MAPPA con viaggio rapido (M, o tasto Back del gamepad) nelle aree già
 visitate, con forzieri, ricordi ed enigmi rimasti. Dopo una sconfitta si può
 riprovare subito la battaglia. Nelle OPZIONI c'è la difficoltà (danni subiti).
+
+Novità v44: NUOVA PARTITA+. Dopo aver visto il finale, nel titolo compare la voce
+"Nuova partita+": la storia riparte da capo conservando equipaggiamento, metà dei
+lumen e il numero del ciclo (salvato insieme alla partita). A ogni ciclo i nemici
+hanno +25% PV e colpiscono più forte.
