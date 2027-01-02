@@ -6,6 +6,7 @@ const PAL := {
 	"b": "4fd8ff", "B": "2269b8", "o": "ffb347", "O": "b5651d", "p": "d68bff", "P": "6c3fa8",
 	"g": "7fae6d", "G": "3f6b45", "y": "ffe36b", "Y": "d9a520", "a": "c7ced8", "A": "6d7788",
 	"n": "9a6a45", "N": "5c3a28", "i": "6f7bff", "I": "333a9a", "c": "f0e6c8", "C": "b5a67e",
+	"t": "72d6c3", "T": "347e80", "v": "c89bff", "V": "7251a3",
 }
 
 const SPRITES := {
@@ -21,6 +22,16 @@ const SPRITES := {
 		".ccYYccc", ".ccccccc", "..cccccY", "...ccccc", "...ccccc", "..YYYYYY", "..YNNYY.", "...NNN..", "...NN...", "........"],
 	"Oreste": ["........", "...NNNNN", "..NNNNNN", ".NNNNNNN", "..ssssss", "..ssesss", "..ssesss", "..NNNNNN",
 		"..yNNNNN", ".rrrwwww", "rrrrwwww", "srrrwwww", "srRrwwww", "..RRwwww", "..RRRRRR", "..NNNN..", ".NNNNN..", "........"],
+	"Madama Filanda": ["..........", "..c.......", "...c......", "....c.PPPP", ".....PPppp", "....Pppppp", "...PppPppp", "..PppppPwe",
+		"..PpPpppPp", "..PppPpppp", "..PpppPPpr", "...PppppPP", "....PPpppp", "......PPPP", ".......c..", "......c...", ".....NN...", ".........."],
+	"Corvo Postino": ["..........", "......rrrr", ".....rrrrr", ".....rrYrr", "......kkkk", ".....kkkkk", ".....kkwek", "..k..kkkoo",
+		".kk.kkkkko", "kkkkkkkkkk", "kkkkkkkccc", "kk.kkkkcrc", "k..kkkkccc", "....kkkkkk", ".....kkkkk", "......o...", ".....ooo..", ".........."],
+	"Fornace": ["........aa", "........AA", "........AA", "..AAAAAAAA", "..Aaaaaaaa", "..Aaawwaaa", "..Aaaweaaa", "..Aaaaaaaa",
+		"..Aakkkkkk", "..Aakyoyoy", "..Aakooooo", "..Aakroror", "..Aakkkkkk", "..Aaaaaaaa", "..AAAAAAAA", "..AA......", ".AAA......", ".........."],
+	"Carillon": [".........w", "........ww", ".......pss", ".......pse", "........ss", "......pppp", "....pppppp", ".........s",
+		"..YYYYYYYY", "..YyyyyyyY", "..YyweyyyY", "..YyyyyyyY", "..YyykkkkY", "..YyyyyyyY", "..YYYYYYYY", "..NNNNNNNN", "...NN.....", ".........."],
+	"Riflesso": ["......YYYY", "....YYyyyy", "...Yyyiiii", "..Yyiiiiii", "..Yyiwiiii", ".Yyiiwiiii", ".Yyiwweiii", ".Yyiiweiii",
+		".Yyiiiiiii", ".Yyiiiiiii", ".Yyiiikkkk", "..Yyiiiiii", "..Yyiiiiii", "...Yyyiiii", "....YYyyyy", "......YYYY", "........YY", "......YYYY"],
 	"Goccia": [".........i", ".........i", "........ii", ".......iii", "......iiii", ".....iiiii", "....iiiiii", "...iiwiiii",
 		"..iiwiiiii", "..iiiiwwii", ".iiiiiweii", ".iiiiiwwii", ".iiiiiiiii", ".Iiiiiikkk", ".IIiiiiiik", "..IIiiiiii", "...IIIIIII", "IIIIIIIIII"],
 	"Falena": ["..........", ".......N..", "CC......N.", "CCCC.....N", "CccCC...NN", "Ccccc..NNN", "CccwcC.Nyy", "CcwwcccNye",
@@ -40,7 +51,19 @@ const SPRITES := {
 	"Custode": [".........Y", "......YYYY", "....YY....", "...Y.PPPPP", "...YPPkkkk", "...YPkkkkk", "....PkkwYk", "....PkkkYk",
 		"....PPkkkk", "...PPPPcCc", "..PPPPPPcC", ".PPPIPPPPc", ".PIPPPPyPP", "ssIPPPPPPP", "ssIPPPPyPP", ".IIPPPPPPP", ".IPPPPPPPP", "IIIIIIIIII"],
 	"Sentinella del Cuore": ["....aaaaaa", "...aAAAAAA", "..aAAkkAAA", ".aAAaYYaAA", ".aAayyyYAA", ".aAyywyyAA", "..aAyyyyA.", "...aYYYaa.", "...NNaaNN.", "..NNNaaNN.", "..NaaaaaN.", "...NNaaNN.", "...NaaNN..", "..NNNNNN..", ".NNNNNNNN.", "NNNNNNNNNN", "..NNNNNN..", "...NNNN..."],
+	"Spettro di Cera": [".......y", "......yo", ".....yoo", "....cccc", "...ccwcc", "...ccwec", "...ccccc", "..ccyccc",
+		"..cyyccc", "..cccccc", "..ccyccc", "...ccccc", "...c.c.c", "....c..c", "........", "........", "........", "........"],
+	"Eco di Vetro": ["......bb", ".....bwb", "....bBBb", "...bBwwB", "..bBwbwB", "..bBwewB", "..bBBbbB", "...bBBb.",
+		"...bwbB.", "..bBwwBb", ".bBwbwBb", "..bBBbbB", "...bBBb.", "....bB..", ".....b..", "........", "........", "........"],
+	"Lanterna Errante": ["......AA", ".....Ayy", "....Ayyy", "...AYyyy", "..AYywyY", "..AYyweY", "..AYyyyy", "..AYyyYY",
+		"..AYyoyY", "..AYoooo", "..AYyoyY", "..AYyyYY", "...AYYY.", "....AA..", ".....A..", "....AA..", "........", "........"],
 	"Lucciola": ["........", "...kk...", "..keek..", ".kkkkkk.", ".kaaaak.", "kaayyaak", "kayyyyak", "kayYyyak", "kayyyyak", "kaayyaak", ".kyyyyk.", ".kkyykk.", "..kkkk..", "...kk...", "........", "........", "........", "........"],
+	"Granchio di Sale": ["..........", "...t..t...", "..tttttt..", ".tTTttTTt.", "tTTttttTTt", ".tTttttTt..", "..TttttT...", ".Tt......T.", "TT........T", "..........", ".........."],
+	"Medusa di Vetro": ["....v...", "...vvv..", "..vVvvv.", ".vvvwwv.", ".vvvwev.", "..vvvv..", ".v.V.v.V", "v..V..V..", "...V.V...", "...V.V...", "....V....", ".........."],
+	"Riccio di Corallo": ["........", "...rr...", "..rRRr..", ".rrRRrr.", "rrRRRRrr", ".rRYYRr.", "..YYYY..", ".Y....Y.", "Y......Y", "........", "........"],
+	"Nautilo Abissale": ["......bb", "....bbBB", "...bBBbb", "..bbccbb", ".bbccwbb", "bbccwecc", ".bbccbb.", "..bBBB..", "...bb...", "....b...", "........"],
+	"Ombra di Marea": [".....VVV..", "....VvvvV.", "...VvvvVvV", "..VvvvwevvV", ".VvvvVvvvV.", "VvvVvvvVvvV", ".VvvvVvvvV.", "..VvvvVvvV..", "...VVVVVV...", "....VVVV....", "....vv.vv...", "...vv...vv..", "..VV.....VV."],
+	"Sirena di Corallo": [".....ttt...", "....tTTTt..", "...ttttttt.", "..tTttwettTt", ".tTttttttttTt", "ttttTttTttttT", ".ttttttttttt.", "..TTtttttTT..", "...tttTttt...", "....ttttt....", "...t..t..t...", "..TT......TT.."],
 }
 
 const ICONS := {

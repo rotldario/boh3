@@ -2,6 +2,7 @@ extends Node2D
 ## Titolo, finale e passaggio tra esplorazione e battaglia.
 
 const Overworld := preload("res://scripts/overworld.gd")
+const Lab := preload("res://scripts/laboratorio.gd")
 const Battle := preload("res://scripts/battle.gd")
 const Challenge := preload("res://scripts/challenges.gd")
 
@@ -13,20 +14,47 @@ var challenge: Node2D
 var t := 0.0
 var spared := false
 var page := 0
+var options_note := ""
+var options_row := 0
+var retry_choice := 0
+## Ultima battaglia e stato del gruppo al suo inizio, per poterla rifare.
+var last_battle := {}
 
 
 func _process(delta: float) -> void:
 	t += delta
 	if mode == "titolo":
 		if Input.is_action_just_pressed("su") or Input.is_action_just_pressed("giu"):
-			choice = 1 - choice
+			var direction := int(Input.is_action_just_pressed("giu")) - int(Input.is_action_just_pressed("su"))
+			choice = posmod(choice + direction, 3)
 			Game.sfx("move")
 		if Input.is_action_just_pressed("conferma"):
+			if choice == 2:
+				options_note = ""
+				options_row = 0
+				mode = "opzioni"
+			else:
+				Game.sfx("ok")
+				Game.new_game()
+				if choice == 1:
+					Game.load_game()
+				_start_world()
+	elif mode == "opzioni":
+		var volume_direction := int(Input.is_action_just_pressed("destra")) - int(Input.is_action_just_pressed("sinistra"))
+		if Input.is_action_just_pressed("su") or Input.is_action_just_pressed("giu"):
+			options_row = 1 - options_row
+			Game.sfx("move")
+		if volume_direction != 0 and options_row == 1:
+			options_note = "" if Game.set_difficulty(Game.difficulty + volume_direction) else "Impossibile salvare le impostazioni."
+			Game.sfx("move")
+		elif volume_direction != 0:
+			var volume := clampf(Game.audio_volume + volume_direction * 0.1, 0.0, 1.0)
+			if not is_equal_approx(volume, Game.audio_volume):
+				options_note = "" if Game.set_audio_volume(volume) else "Impossibile salvare le impostazioni."
+				Game.sfx("move")
+		if Input.is_action_just_pressed("conferma") or Input.is_action_just_pressed("annulla"):
 			Game.sfx("ok")
-			Game.new_game()
-			if choice == 1:
-				Game.load_game()
-			_start_world()
+			mode = "titolo"
 	elif mode == "fine":
 		if Input.is_action_just_pressed("conferma"):
 			page += 1
@@ -34,8 +62,16 @@ func _process(delta: float) -> void:
 			if page >= _ending().size():
 				_enter_epilogue()
 	elif mode == "sconfitta":
+		if Input.is_action_just_pressed("su") or Input.is_action_just_pressed("giu"):
+			retry_choice = 1 - retry_choice
+			Game.sfx("move")
 		if Input.is_action_just_pressed("conferma"):
-			mode = "titolo"
+			Game.sfx("ok")
+			if retry_choice == 0:
+				_retry()
+			else:
+				world.queue_free()
+				mode = "titolo"
 	queue_redraw()
 
 
@@ -45,7 +81,7 @@ func _start_world() -> void:
 	world.encounter.connect(_start_battle)
 	world.challenge_requested.connect(_start_challenge)
 	add_child(world)
-	Game.music("alba" if Game.room >= 5 else "mondo")
+	Game.music("alba" if Game.room in [5, 6] else "mondo")
 
 
 func _enter_epilogue() -> void:
@@ -97,26 +133,50 @@ func _end_challenge(id: String, won: bool) -> void:
 
 func _start_battle(id: String, kinds: Array) -> void:
 	mode = "lotta"
+	last_battle = {"id": id, "kinds": kinds.duplicate(), "items": Game.items.duplicate(), "hp": Game.party.map(func(m): return m.hp)}
+	for k in kinds:
+		Game.flags["visto_" + str(k)] = true
 	world.process_mode = Node.PROCESS_MODE_DISABLED
 	world.hide()
 	battle = Battle.new()
 	battle.setup(kinds)
 	battle.finished.connect(_end_battle.bind(id))
 	add_child(battle)
-	Game.music("boss" if id.begins_with("boss") else "lotta")
+	Game.music("boss" if id.begins_with("boss") or id == "santuario_sirena" else "lotta")
+
+
+func _retry() -> void:
+	for i in Game.party.size():
+		Game.party[i].hp = last_battle.hp[i]
+	Game.items = last_battle.items.duplicate()
+	_start_battle(last_battle.id, last_battle.kinds)
 
 
 func _end_battle(won: bool, mercy: bool, id: String) -> void:
 	battle.queue_free()
+	if not won and (id.begins_with("arena") or id.begins_with("casa")):
+		# Nell'arena una sconfitta non chiude la partita.
+		for m in Game.party:
+			m.hp = maxi(m.hp, int(m.max / 2.0))
+		world.process_mode = Node.PROCESS_MODE_INHERIT
+		world.after_battle("arena_persa" if id.begins_with("arena") else "casa_persa")
+		world.show()
+		mode = "mondo"
+		Game.music("mondo")
+		return
 	if not won:
-		world.queue_free()
+		# Il mondo resta nascosto: serve se si sceglie di riprovare.
 		mode = "sconfitta"
+		retry_choice = 0
 		Game._music.stop()
 		return
 	for m in Game.party:
 		m.hp = maxi(m.hp, int(m.max / 4.0))
 	Game.flags[id] = true
-	var reward: Dictionary = {"boss_libri": "Stilo stellare", "boss_talpa": "Piccone dorato"}
+	Game.flags["vittorie"] = int(Game.flags.get("vittorie", 0)) + 1
+	for i in 2:
+		Lab.add(randi() % 3, 1)
+	var reward: Dictionary = {"boss_libri": "Stilo stellare", "boss_talpa": "Piccone dorato", "santuario_sirena": "Corona della Sirena"}
 	if reward.has(id):
 		Game.gear.append(reward[id])
 	if id == "boss_cuore":
@@ -147,16 +207,36 @@ func _draw() -> void:
 		for i in 3:
 			Game.hero(self, Vector2(250 + i * 70, 262), ["Bruno", "Nina", "Pix"][i], t * 3.0 + i)
 		Game.text(self, Vector2(202, 100), "SOTTOLUCE", Color.WHITE, 42)
-		for i in 2:
-			var label: String = ["Nuova partita", "Continua"][i]
-			Game.text(self, Vector2(255, 300 + i * 36), label, Color("ffd34d") if i == choice else Color.GRAY, 24)
+		for i in 3:
+			var label: String = ["Nuova partita", "Continua", "Opzioni"][i]
+			Game.text(self, Vector2(255, 292 + i * 34), label, Color("ffd34d") if i == choice else Color.GRAY, 22)
 		Game.text(self, Vector2(100, 440), "Frecce/WASD: muovi   Z/Invio: conferma   X/Shift: annulla", Color.GRAY, 16)
+	elif mode == "opzioni":
+		_draw_options()
 	elif mode == "fine":
 		_draw_ending()
 	elif mode == "sconfitta":
 		draw_rect(Rect2(0, 0, 640, 480), Color.BLACK)
 		Game.text(self, Vector2(230, 220), "La luce si spegne...", Color("ff5566"), 24)
-		Game.text(self, Vector2(230, 300), "Z: torna al titolo", Color.GRAY)
+		for i in 2:
+			var label: String = ["Riprova la battaglia", "Torna al titolo"][i]
+			Game.text(self, Vector2(230, 300 + i * 34), ("> " if i == retry_choice else "   ") + label, Color("ffd34d") if i == retry_choice else Color.GRAY, 20)
+
+
+func _draw_options() -> void:
+	draw_rect(Rect2(0, 0, 640, 480), Color("090714"))
+	Game.box(self, Rect2(80, 60, 480, 360), Color("8172aa"))
+	Game.text(self, Vector2(240, 112), "OPZIONI", Color("ffd34d"), 32)
+	var gold := Color("ffd34d")
+	Game.text(self, Vector2(140, 170), "Volume generale: %d%%" % roundi(Game.audio_volume * 100.0), gold if options_row == 0 else Color.WHITE, 22)
+	draw_rect(Rect2(170, 190, 300, 18), Color("29243a"))
+	draw_rect(Rect2(170, 190, 300.0 * Game.audio_volume, 18), Color("ffd34d"))
+	Game.text(self, Vector2(140, 260), "Difficoltà: < %s >" % Game.DIFFICULTY_NAMES[Game.difficulty], gold if options_row == 1 else Color.WHITE, 22)
+	Game.text(self, Vector2(140, 292), ["Subisci il 40% di danni in meno.", "L'esperienza prevista.", "Subisci il 35% di danni in più."][Game.difficulty], Color("9fe8ff"), 16)
+	Game.text(self, Vector2(140, 352), "Su/Giù: scegli   Sinistra/Destra: cambia", Color.GRAY, 15)
+	Game.text(self, Vector2(140, 380), "Z o X: torna al titolo", Color.GRAY, 15)
+	if not options_note.is_empty():
+		Game.text(self, Vector2(140, 406), options_note, Color("ff8a8a"), 14)
 
 
 func _ending() -> Array:

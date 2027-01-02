@@ -1,6 +1,6 @@
 Correzione v11.1: ripristinate le funzioni finali di disegno di overworld.gd (pavimento, muri e ombreggiatura), mancanti nel pacchetto precedente. Questo risolve l’errore di parsing che impediva il preload di Overworld in main.gd.
 
-SOTTOLUCE - RPG originale per Godot 4.7.2 (v14)
+SOTTOLUCE - RPG originale per Godot 4.7.2 (v26)
 
 Avvio: estrai lo zip, in Godot scegli "Importa", apri project.godot e premi F5.
 
@@ -12,7 +12,9 @@ AGISCI/RISPARMIA, schivate, oggetti, cure con TP, salvataggio.
 Pixel art in scripts/art.gd, suoni generati in scripts/game.gd.
 Font VT323 (licenza SIL OFL, vedi font/OFL.txt).
 
-Novità v14: sbloccabile dopo aver ottenuto il Mantello dell'alba, il nuovo post-game porta all'Osservatorio delle Radici. Parla con la Radice antica, raccogli tre echi e torna da lei per ottenere l'Anello delle voci (DIF +10) e 100 lumen. Ogni eco assegna inoltre 15 lumen; raccolta, missione e ricompensa vengono salvate automaticamente. Il sentiero collega l'Osservatorio al Giardino dell'alba e non cambia la progressione della storia principale.
+Novità v15: dal Giardino dell'Alba si può raggiungere l'Osservatorio delle Radici, una nuova area post-game. Raccogli tre echi (15 lumen ciascuno) e parla con la Radice antica per ottenere l'Anello delle voci (DIF +10) e 100 lumen. Il portale di ritorno collega l'Osservatorio al Giardino; l'accesso e ogni eco vengono salvati automaticamente.
+
+Novità v14: sono stati aggiunti all'inventario e ai dati di equipaggiamento gli oggetti previsti per il post-game; la zona esplorabile e la missione completa sono implementate nella v15.
 
 Novità v13: dopo aver sconfitto il Custode e letto le pagine del finale, si apre il Giardino dell'Alba. È una sesta area esplorabile con Tilde e Orsolo, un laghetto, alberi e arredi esaminabili. Raccogli i tre petali luminosi e riportali a Tilde per ottenere il Mantello dell'alba (DIF +8) e 75 lumen. L'area e la missione vengono salvate automaticamente; puoi tornare alla Torre Spenta dall'uscita a sinistra.
 
@@ -35,3 +37,72 @@ conservati nel normale salvataggio.
 Novità v5: C (o Y sul gamepad) apre lo zaino. Armi e armature si equipaggiano
 da lì. La bottega di Oreste vende in cambio di lumen. Cerca i 5 ricordi per
 il finale vero.
+
+Novità v16: in schivata Z fa uno scatto (ricarica 1,5 s). Nuovi colpi ARANCIONI
+(attraversali muovendoti) e VERDI (curano). Attacchi a gravità con salto. Colpo
+PERFETTO (+50% danni) e barra Sintonia: quando è piena, Nina può usare l'abilità
+Sintonia. 12 nuovi schemi di schivata. Cinque steli "ENIGMA" (aree 1-5): finestre,
+tubi, ghiaccio, casse e tasselli; risolte tutte si ottiene il Diadema degli enigmi.
+
+Correzione v16.1: il portale dell'Osservatorio non fa più arrivare il gruppo dentro un muro; chi è già bloccato può uscire.
+
+Novità v17: LABIRINTO al buio (Bosco), PESCA (Biblioteca), ARENA a ondate
+(Piazza) e scheda BESTIARIO nello zaino.
+
+Novità v18: il BORGO DEI LUCCHETTI (cartello in Piazza). Cinque case da scassinare
+con il grimaldello, ognuna con un mostro e un modo di schivare diverso (filo, volo,
+cannone, ritmo, specchio). Inoltre: magazzino sorvegliato (furtività), calderone
+(ricette), telescopio dei talenti e Lumino, il famiglio.
+
+
+Novità v19: aggiunto il Campanile Sospeso come nona area. Si sblocca nel Borgo dei Lucchetti dopo aver completato le cinque case e il magazzino. Raccogli tre rintocchi, attiva la campana e ottieni il Ciondolo del rintocco (DIF +14) e 100 lumen. I progressi vengono salvati; è presente un portale di ritorno al Borgo.
+
+Novità v20: aggiunto l'oggetto "Elisir d'Alba" (cura 45 PV e +25 TP, acquistabile da Oreste a 65 lumen o preparabile al Calderone con 1 Cera, 1 Inchiostro e 2 Polvere di falena), la creatura "Lanterna Errante" e l'aggiornamento del catalogo in bottega.
+
+Novità v21: aggiunto lo sprite pixel art dedicato per "Lanterna Errante" in scripts/art.gd e il riepilogo di Lumen, vittorie e ricordi nella scheda STATO del menu.
+
+Novità v22: aggiunta la "Spilla della lanterna" (armatura DIF +6, acquistabile da Oreste a 180 lumen) e inserita la "Lanterna Errante" nelle ondate dell'Arena in Piazza dei Lumi.
+
+Novità v23: aggiunta la creatura "Eco di Vetro" (con sprite pixel art in scripts/art.gd, statistiche in battle.gd e nuova ondata nell'Arena), e l'arma "Lama di Quarzo" per Nina (ATT +8, acquistabile da Oreste a 150 lumen).
+
+Novità v24: aggiunta la creatura "Spettro di Cera" (con sprite pixel art in scripts/art.gd, statistiche in battle.gd e nuova ondata nell'Arena), l'arma "Martello di Luna" per Bruno (ATT +9, acquistabile da Oreste a 165 lumen) e il consumabile "Ambra Dorata" (cura 110 PV, acquistabile a 55 lumen o preparabile al Calderone con 2 Cera e 2 Polvere di falena).
+
+Novità v25: aggiunte le funzioni di supporto heal_member() e equipped_count() in scripts/game.gd, migliorato il feedback sonoro e testuale durante le cure in scripts/menu.gd e rifinita la leggibilità del codice.
+
+Novità v26: introdotto il bonus di Sinergia Equipaggiamento (+2 DIF a tutto il gruppo quando ogni membro ha sia arma che armatura equipaggiate) con indicatore dedicato nella scheda STATO del menu.
+
+Novità v27: aggiunta la scheda MISSIONI allo zaino. Mostra gli obiettivi della storia e le attività secondarie, il loro stato e l'avanzamento; i progressi si aggiornano automaticamente dai dati già salvati.
+
+Novità v28: durante l'esplorazione è visibile l'obiettivo principale attivo con il relativo avanzamento, senza dover aprire lo zaino.
+
+Novità v29: dalla scheda MISSIONI puoi fissare un obiettivo, anche secondario, all'HUD con Z. La scelta viene salvata; premi di nuovo Z sulla missione seguita per tornare al tracciamento automatico della storia.
+
+Novità v30: la scheda MISSIONI mostra ora la lista dei singoli requisiti con segno di completamento, così è chiaro cosa manca per ogni obiettivo.
+
+Novità v31: aggiunta la schermata OPZIONI al titolo con regolazione del volume generale a incrementi del 10%. L'impostazione viene salvata separatamente dai progressi della partita.
+
+Novità v32: aggiunte due aree esplorabili. Dal Bosco si raggiunge il Labirinto delle Radici: trova la chiave e apri il cancello per ottenere 60 lumen e una Minestra. Dalla Biblioteca si accede al Molo delle Maree, dove si può pescare e tornare alla passerella.
+
+Novità v33: il Molo delle Maree ospita due nuove specie rare. Cattura tutte e sette le specie per ottenere 100 lumen e il Cappello delle Maree (DIF +9); la scheda MISSIONI mostra l'avanzamento aggiornato.
+
+Novità v34: al Molo delle Maree si possono raccogliere tre frammenti di vetro marino. La collezione assegna 96 lumen complessivi e il Ciondolo di vetro marino (DIF +7); i frammenti e la missione sono salvati.
+
+Novità v35: dal Molo si raggiunge la Grotta di Sale, sorvegliata dal Granchio di Sale; sconfiggendolo si apre il passaggio al Faro Sommerso, dove attende la Medusa di Vetro. Entrambe le aree hanno incontri, ambientazioni e obiettivi registrati nel diario.
+
+Novità v36: aggiunti i pattern Risacca (ondate sinuose), Prisma (proiettili che si dividono) e Coralli (aculei con zone d'impatto segnalate). Entrano in scena anche il Riccio di Corallo nella Grotta di Sale e il Nautilo Abissale nel Faro Sommerso; sconfiggi tutti i guardiani per completare le nuove missioni.
+
+Novità v37: rifiniti il Molo, la Grotta di Sale e il Faro Sommerso con riflessi sull'acqua, bolle e particelle luminose. La lanterna del faro ora proietta un fascio animato; cristalli e passerelle hanno nuovi dettagli di luce e superficie.
+
+Novità v38: il Granchio di Sale attacca con due chele convergenti, l'Archivista chiude il libro attorno al gruppo e il Talpone fa emergere talpe che lanciano zolle. Nel Faro Sommerso appare l'Ombra di Marea, vulnerabile al doppio danno di Bagliore; la missione del faro ora comprende anche questo scontro.
+
+Novità v39: dopo aver sconfitto l'Ombra di Marea si apre il Santuario delle Maree, un'area opzionale con la Sirena di Corallo e il nuovo attacco sonoro Canto. La missione dedicata assegna la Corona della Sirena (DIF +12).
+
+Novità v40: migliorati gli oggetti interagibili con bauli più dettagliati, steli runiche, insegne e portali animati. Avvicinandosi a un oggetto utilizzabile compare un indicatore luminoso con il tasto Z.
+
+Novità v41: riequilibrati gli attacchi dei nemici lungo la progressione, con più margine nei primi scontri e danni ridotti per i boss più severi. Il Canto della Sirena lancia le note meno fitte, lasciando più spazio per schivare.
+
+Novità v42: costruita una casetta per la bottega di Oreste nella Piazza dei Lumi, con tetto, finestre illuminate, insegna e ingresso. Il passaggio della porta resta percorribile e il negozio continua ad aprirsi interagendo con Oreste.
+
+Novità v43: MAPPA con viaggio rapido (M, o tasto Back del gamepad) nelle aree già
+visitate, con forzieri, ricordi ed enigmi rimasti. Dopo una sconfitta si può
+riprovare subito la battaglia. Nelle OPZIONI c'è la difficoltà (danni subiti).

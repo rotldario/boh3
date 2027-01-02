@@ -11,20 +11,34 @@ const SENTINEL_SHIELD_HALF_ARC: float = 0.62
 var ARENA: Rect2 = Rect2(230, 120, 180, 160)
 ## "best" è la S-Azione che convince subito la creatura.
 const STATS := {
-	"Goccia": {"hp": 90, "atk": 12, "best": "Pix", "pat": ["pioggia", "fontana", "rimbalzo", "zigzag"], "say": "Plic... plic..."},
-	"Falena": {"hp": 80, "atk": 14, "best": "Bruno", "pat": ["mirati", "zigzag", "onde", "orbita"], "say": "Cerco la lampada..."},
-	"Tomo": {"hp": 110, "atk": 15, "best": "Pix", "pat": ["muri", "boomerang", "azzurri", "diagonale"], "say": "Nessuno mi legge più."},
-	"Ragno": {"hp": 95, "atk": 15, "best": "Bruno", "pat": ["croce", "pendolo", "laser", "orbita"], "say": "Tic. Tac. Trappola."},
-	"Candelotto": {"hp": 120, "atk": 16, "best": "Tutti", "pat": ["bombe", "geyser", "pioggia", "fontana"], "say": "Sto per scoppiare!"},
-	"Pipistrello": {"hp": 85, "atk": 16, "best": "Pix", "pat": ["morsa", "onde", "ventaglio", "inseguitori"], "say": "Zitti, si dorme."},
-	"Archivista": {"hp": 280, "atk": 18, "best": "Tutti", "pat": ["boomerang", "azzurri", "spirale", "diagonale", "muri"], "say": "SILENZIO in biblioteca."},
-	"Talpone": {"hp": 340, "atk": 20, "best": "Bruno", "pat": ["geyser", "bombe", "pendolo", "colonne", "rimbalzo"], "say": "La mia luce! Mia!"},
-	"Custode": {"hp": 560, "atk": 22, "best": "Tutti", "pat": ["spirale", "morsa", "laser", "orbita", "anello", "geyser", "azzurri", "ventaglio", "inseguitori", "colonne"], "say": "Lasciatemi al buio."},
-	"Sentinella del Cuore": {"hp": 430, "atk": 18, "best": "Tutti", "pat": ["cuore_anello", "cuore_mirato", "cuore_colonne"], "say": "Il cuore non deve spegnersi."},
-	"Lucciola": {"hp": 105, "atk": 15, "best": "Nina", "pat": ["onde", "mirati", "orbita", "zigzag"], "say": "La mia lampada è spenta..."},
+	"Goccia": {"hp": 90, "atk": 8, "best": "Pix", "pat": ["pioggia", "pioggia_cura", "salto_pali", "fontana", "rimbalzo", "zigzag"], "say": "Plic... plic..."},
+	"Falena": {"hp": 80, "atk": 9, "best": "Bruno", "pat": ["mirati", "serpente", "girandola", "zigzag", "onde", "orbita"], "say": "Cerco la lampada..."},
+	"Tomo": {"hp": 110, "atk": 11, "best": "Pix", "pat": ["muri", "bicolore", "salto_alto", "boomerang", "azzurri", "diagonale"], "say": "Nessuno mi legge più."},
+	"Ragno": {"hp": 95, "atk": 11, "best": "Bruno", "pat": ["croce", "griglia", "doppia_spirale", "pendolo", "laser", "orbita"], "say": "Tic. Tac. Trappola."},
+	"Candelotto": {"hp": 120, "atk": 12, "best": "Tutti", "pat": ["bombe", "meteore", "zone", "geyser", "pioggia", "fontana"], "say": "Sto per scoppiare!"},
+	"Pipistrello": {"hp": 85, "atk": 12, "best": "Pix", "pat": ["morsa", "doppia_spirale", "serpente", "onde", "ventaglio", "inseguitori"], "say": "Zitti, si dorme."},
+	"Archivista": {"hp": 280, "atk": 15, "best": "Tutti", "pat": ["boomerang", "bicolore", "girandola", "salto_alto", "azzurri", "spirale", "diagonale", "muri", "libro"], "say": "SILENZIO in biblioteca."},
+	"Talpone": {"hp": 340, "atk": 16, "best": "Bruno", "pat": ["geyser", "salto_pali", "zone", "meteore", "bombe", "pendolo", "colonne", "rimbalzo", "talpe"], "say": "La mia luce! Mia!"},
+	"Custode": {"hp": 560, "atk": 19, "best": "Tutti", "pat": ["spirale", "griglia", "bicolore", "girandola", "salto_alto", "zone", "doppia_spirale", "meteore", "morsa", "laser", "orbita", "anello", "geyser", "azzurri", "ventaglio", "inseguitori", "colonne"], "say": "Lasciatemi al buio."},
+	"Sentinella del Cuore": {"hp": 430, "atk": 15, "best": "Tutti", "pat": ["cuore_anello", "cuore_mirato", "cuore_colonne"], "say": "Il cuore non deve spegnersi."},
+	"Madama Filanda": {"hp": 190, "atk": 9, "best": "Pix", "pat": ["filo"], "say": "Un punto, due punti... eccovi cuciti."},
+	"Corvo Postino": {"hp": 180, "atk": 9, "best": "Bruno", "pat": ["volo"], "say": "Posta aerea! Sapete volare?"},
+	"Fornace": {"hp": 200, "atk": 10, "best": "Nina", "pat": ["cannone"], "say": "Ho troppa legna in corpo!"},
+	"Carillon": {"hp": 190, "atk": 8, "best": "Tutti", "pat": ["ritmo"], "say": "Andate a tempo, vi prego."},
+	"Riflesso": {"hp": 190, "atk": 9, "best": "Nina", "pat": ["specchio"], "say": "Fate come me. Al contrario."},
+	"Lucciola": {"hp": 105, "atk": 11, "best": "Nina", "pat": ["onde", "pioggia_cura", "serpente", "mirati", "orbita", "zigzag"], "say": "La mia lampada è spenta..."},
+	"Lanterna Errante": {"hp": 135, "atk": 12, "best": "Pix", "pat": ["onde", "orbita", "mirati", "zigzag"], "say": "La fiamma trema nel vento..."},
+	"Eco di Vetro": {"hp": 125, "atk": 13, "best": "Bruno", "pat": ["rimbalzo", "diagonale", "griglia", "laser"], "say": "Risuono nel silenzio..."},
+	"Spettro di Cera": {"hp": 140, "atk": 14, "best": "Nina", "pat": ["bombe", "meteore", "pioggia", "orbita"], "say": "Mi sciolgo piano... ma brilho ancora."},
+	"Granchio di Sale": {"hp": 190, "atk": 14, "best": "Bruno", "pat": ["chele", "risacca", "ventaglio", "rimbalzo"], "say": "Questa grotta non si apre a chiunque."},
+	"Medusa di Vetro": {"hp": 230, "atk": 15, "best": "Pix", "pat": ["prisma", "onde", "mirati", "azzurri", "orbita"], "say": "La luce del faro deve restare accesa."},
+	"Riccio di Corallo": {"hp": 165, "atk": 14, "best": "Nina", "pat": ["coralli", "risacca", "pioggia", "rimbalzo"], "say": "Non toccate il giardino sommerso!"},
+	"Nautilo Abissale": {"hp": 205, "atk": 15, "best": "Bruno", "pat": ["risacca", "prisma", "anello", "ventaglio"], "say": "Il faro appartiene al mare."},
+	"Ombra di Marea": {"hp": 185, "atk": 14, "best": "Nina", "pat": ["eclissi", "segue", "orbita"], "say": "La luce non arriverà fin qui.", "debole_luce": true},
+	"Sirena di Corallo": {"hp": 310, "atk": 17, "best": "Nina", "pat": ["canto", "risacca", "prisma", "eclissi"], "say": "Ogni onda ricorda il mio canto."},
 }
 const SKILLS := {
-	"Nina": [["Bagliore", 30, "luce su tutti"], ["Scudo di luce", 40, "danni dimezzati"]],
+	"Nina": [["Bagliore", 30, "luce su tutti"], ["Scudo di luce", 40, "danni dimezzati"], ["Sintonia", 0, "serve barra SIN piena"]],
 	"Bruno": [["Spaccata", 35, "colpo enorme"], ["Urlo", 20, "attira i colpi"]],
 	"Pix": [["Cura", 32, "un alleato"], ["Coro di cura", 55, "tutti"], ["Ninna nanna", 45, "+30% pietà a tutti"]],
 }
@@ -47,6 +61,8 @@ var attacker := {}
 var soul := Vector2.ZERO
 var sentinel_shield_angle: float = -PI / 2.0
 var bullets: Array = []
+var claws: Array = []
+var burrowers: Array = []
 var timer := 0.0
 var spawn := 0.0
 var invuln := 0.0
@@ -73,6 +89,15 @@ var slash := 0.0
 var slash_at := Vector2.ZERO
 var shake := 0.0
 var open := 0.0
+var sync := 0.0 # barra Sintonia
+var special: RefCounted # modo di schivata speciale
+const Modi := preload("res://scripts/modi.gd")
+var dash_time := 0.0
+var dash_wait := 0.0
+var dash_dir := Vector2.RIGHT
+var fall := 0.0 # velocità verticale negli attacchi a gravità
+var zones: Array = []
+var count := 0
 
 
 func setup(kinds: Array) -> void:
@@ -83,6 +108,7 @@ func setup(kinds: Array) -> void:
 
 
 func _ready() -> void:
+	tp = 15.0 * Game.talent("cuore")
 	_show("Il buio si fa avanti!", _new_turn)
 
 
@@ -102,8 +128,26 @@ func _new_turn() -> void:
 	for m in Game.party:
 		m["guard"] = false
 		m["taunt"] = false
+	if turn > 0 and Game.flags.has("famiglio"):
+		_pet()
 	who = -1
 	_next_member()
+
+
+## Lumino aiuta all'inizio di ogni turno; non dà mai il colpo di grazia.
+func _pet() -> void:
+	var level := 1 + int(Game.flags.get("famiglio_cibo", 0))
+	match int(Game.flags.famiglio):
+		0:
+			var e: Dictionary = _alive().pick_random()
+			var dmg := mini(8 * level, e.hp - 1)
+			if dmg > 0:
+				_hit(e, dmg)
+		1:
+			_heal_weakest(6 * level)
+		_:
+			tp = minf(tp + 5.0 * level, 100.0)
+			_pop(Vector2(40, 270), "+%d TP" % (5 * level), Color("8cecff"))
 
 
 func _next_member() -> void:
@@ -247,7 +291,8 @@ func _pick_sub() -> void:
 			_add({"type": "agisci", "enemy": _alive()[sub_i], "act": skill, "partners": partners})
 		"abilita":
 			var k: Array = SKILLS[Game.party[who].name][sub_i]
-			if tp < k[1]:
+			if tp < k[1] or (k[0] == "Sintonia" and sync < 100.0):
+				Game.sfx("hurt")
 				return
 			skill = k[0]
 			cost = k[1]
@@ -325,11 +370,28 @@ func _act(a: Dictionary) -> void:
 
 func _skill(a: Dictionary) -> void:
 	var m: Dictionary = a.member
+	var light_effective := false
 	Game.sfx("heal")
 	match a.skill:
+		"Sintonia":
+			# La barra si controlla di nuovo quando l'azione parte.
+			sync = 0.0
+			shake = 0.4
+			for e in _alive():
+				_burst(_enemy_at(_alive().find(e)), Color("ffe36b"))
+				_hit(e, 80 + Game.party.reduce(func(sum, x): return sum + Game.attack(x), 0))
+			for x in Game.party:
+				if x.hp > 0:
+					x.hp = mini(x.hp + 30, x.max)
+					_sparkle(_hero_at(Game.party.find(x)), Color("7dff9a"))
 		"Bagliore":
 			for e in _alive():
-				_hit(e, 33 + Game.attack(m))
+				var damage: int = 33 + Game.attack(m)
+				if STATS[e.kind].get("debole_luce", false):
+					damage *= 2
+					light_effective = true
+					_burst(_enemy_at(_alive().find(e)), Color("fff3a1"))
+				_hit(e, damage)
 		"Spaccata":
 			_hit(a.enemy, Game.attack(m) * 6)
 		"Scudo di luce":
@@ -346,7 +408,10 @@ func _skill(a: Dictionary) -> void:
 				e.mercy = mini(e.mercy + (15 if STATS[e.kind].hp > 200 else 30), 100)
 	anim[m.name] = ["magia", 0.6]
 	_sparkle(_hero_at(Game.party.find(m)), m.color)
-	_show("%s usa %s!" % [m.name, a.skill], _resolve)
+	var message := "%s usa %s!" % [m.name, a.skill]
+	if light_effective:
+		message += " La luce ferisce l'Ombra!"
+	_show(message, _resolve)
 
 
 func _input(event: InputEvent) -> void:
@@ -362,7 +427,7 @@ func _resolve() -> void:
 		for e in enemies:
 			gain += int(STATS[e.kind].hp / 5.0)
 		_show("Avete vinto! Ottenete %d lumen." % gain, func():
-			Game.lumen += gain
+			Game.lumen += int(gain * (1.0 + 0.2 * Game.talent("fortuna")))
 			finished.emit(true, mercy_used))
 		return
 	if queue.is_empty():
@@ -450,6 +515,10 @@ func _strike() -> void:
 	# Il centro perfetto è a bar == 0.
 	var precision := clampf(1.0 - absf(bar) / 120.0, 0.15, 1.0)
 	var dmg := int(Game.attack(attacker.member) * 3.0 * precision)
+	if precision >= 0.92:
+		dmg = int(dmg * 1.5)
+		sync = minf(sync + 25.0, 100.0)
+		_pop(_enemy_at(_alive().find(attacker.enemy)) + Vector2(-70, -70), "PERFETTO!", Color("ffe36b"))
 	anim[attacker.member.name] = ["attacco", 0.45]
 	slash = 0.3
 	slash_at = _enemy_at(_alive().find(attacker.enemy)) + Vector2(0, -28)
@@ -490,11 +559,24 @@ func _start_dodge() -> void:
 func _begin(p: String) -> void:
 	skill = p
 	soul = ARENA.get_center()
+	special = null
 	sentinel_shield_angle = -PI / 2.0
 	spiral = 0.0
 	bullets.clear()
+	claws.clear()
+	burrowers.clear()
 	lasers.clear()
+	zones.clear()
+	count = 0
+	fall = 0.0
+	dash_time = 0.0
+	dash_wait = 0.0
+	if p.begins_with("salto"):
+		soul = Vector2(ARENA.position.x + 45, ARENA.end.y - 8)
 	timer = 7.0
+	if Modi.HELP.has(p):
+		special = Modi.new(self, p)
+		timer = 9.0
 	spawn = 0.6
 	invuln = 0.0
 	state = S.DODGE
@@ -504,6 +586,15 @@ func _dodge(delta: float) -> void:
 	timer -= delta
 	spawn -= delta
 	invuln -= delta
+	if special != null:
+		special.update(delta)
+		if Game.party.all(func(m): return m.hp <= 0):
+			finished.emit(false, false)
+			set_process(false)
+		elif timer <= 0.0:
+			special = null
+			_new_turn()
+		return
 	var sentinel_mode: bool = foe_kind == "Sentinella del Cuore"
 	if sentinel_mode:
 		# Il cuore resta immobile: si ruota soltanto lo scudo con sinistra/destra.
@@ -513,14 +604,62 @@ func _dodge(delta: float) -> void:
 		moving = false
 	else:
 		var move_dir: Vector2 = Input.get_vector("sinistra", "destra", "su", "giu")
-		moving = move_dir != Vector2.ZERO
 		var speed := 70.0 if Input.is_action_pressed("annulla") else 140.0
-		soul = (soul + move_dir * speed * delta).clamp(ARENA.position + Vector2(8, 8), ARENA.end - Vector2(8, 8))
+		var heavy: bool = skill.begins_with("salto")
+		var step := move_dir
+		if heavy:
+			# Gravità: si cammina ai lati e si salta con SU (tenuto = più in alto).
+			step = Vector2(move_dir.x, 0)
+			var ground: float = ARENA.end.y - 8.0
+			if soul.y >= ground - 0.5 and Input.is_action_pressed("su"):
+				fall = -250.0
+			if fall < -90.0 and not Input.is_action_pressed("su"):
+				fall = -90.0
+			fall += 600.0 * delta
+			soul.y = minf(soul.y + fall * delta, ground)
+			if soul.y >= ground:
+				fall = 0.0
+		moving = step != Vector2.ZERO or (heavy and fall != 0.0)
+		dash_wait -= delta
+		dash_time -= delta
+		if step != Vector2.ZERO:
+			dash_dir = step.normalized()
+		if Input.is_action_just_pressed("conferma") and dash_wait <= 0.0:
+			dash_time = 0.14
+			dash_wait = 1.5 - 0.3 * Game.talent("passo")
+			invuln = maxf(invuln, 0.22)
+			Game.sfx("move")
+		var motion: Vector2 = dash_dir * 430.0 if dash_time > 0.0 else step * speed
+		soul = (soul + motion * delta).clamp(ARENA.position + Vector2(8, 8), ARENA.end - Vector2(8, 8))
 	if spawn <= 0.0 and timer > 1.2:
 		_spawn()
+	for claw in claws:
+		claw.age += delta
+		if claw.age >= 0.82 and not claw.closed:
+			if soul.distance_to(claw.target) < 24.0 and invuln <= 0.0:
+				_hurt()
+			claw.closed = true
+	claws = claws.filter(func(claw): return claw.age < 1.25)
+	for mole in burrowers:
+		mole.age += delta
+		mole.p.y = ARENA.end.y + 8.0 - clampf(mole.age / 0.28, 0.0, 1.0) * 22.0
+		if mole.age >= 0.42 and not mole.shot:
+			mole.shot = true
+			var launch_dir: Vector2 = mole.p.direction_to(mole.target)
+			for spread in [-0.24, 0.0, 0.24]:
+				_bullet(mole.p, launch_dir.rotated(spread) * 115.0, "terra")
+	burrowers = burrowers.filter(func(mole): return mole.age < 1.0)
 	var born: Array = []
 	for b in bullets:
 		match b.kind:
+			"braccio":
+				b.age += delta
+				b.p = b.pivot + Vector2.from_angle(b.base + b.age * b.spin) * b.r
+			"meteora":
+				if b.p.y >= ARENA.end.y - 8.0:
+					b.dead = true
+					for side in [-1.0, -0.4, 0.4, 1.0]:
+						born.append(_make(b.p, Vector2(side * 80.0, -70.0 - 40.0 * (1.0 - absf(side)))))
 			"onda":
 				b.age += delta
 				b.p.y += cos(b.age * 5.0) * 90.0 * delta
@@ -530,6 +669,19 @@ func _dodge(delta: float) -> void:
 				b.age += delta
 				if (b.p.y < ARENA.position.y or b.p.y > ARENA.end.y) and b.age < 4.0:
 					b.v.y = -b.v.y
+			"marea":
+				b.age += delta
+				b.p.y = b.base_y + sin(b.age * 4.0 + b.phase) * b.amplitude
+			"canto":
+				b.age += delta
+				b.p.y = b.base_y + sin(b.age * 5.0 + b.phase) * b.amplitude
+			"rifrazione":
+				b.age += delta
+				if b.age >= 0.8:
+					b.dead = true
+					var split_direction: Vector2 = b.v.normalized()
+					for angle in [-0.48, 0.48]:
+						born.append(_make(b.p, split_direction.rotated(angle) * 92.0, "prisma"))
 			"pendolo":
 				b.age += delta
 				b.p = b.pivot + Vector2.from_angle(b.base + sin(b.age * 2.2) * 0.7) * b.r
@@ -576,11 +728,16 @@ func _dodge(delta: float) -> void:
 				tp = minf(tp + 1.5, 100.0)
 				Game.sfx("graze")
 				continue
-		var can_hit: bool = b.kind != "azzurro" or moving or sentinel_mode
+		if b.kind == "verde" and dist < 14.0:
+			b["dead"] = true
+			_heal_weakest(8)
+			continue
+		var can_hit: bool = sentinel_mode or (b.kind != "verde" and (b.kind != "azzurro" or moving) and (b.kind != "arancio" or not moving))
 		if dist < 9.0 and invuln <= 0.0 and can_hit:
 			_hurt()
-		elif dist < 22.0 and not b.grazed:
+		elif dist < 22.0 and not b.grazed and b.kind != "verde":
 			b.grazed = true
+			sync = minf(sync + 2.0, 100.0)
 			tp = minf(tp + 3.0, 100.0)
 			Game.sfx("graze")
 	bullets.append_array(born)
@@ -591,13 +748,33 @@ func _dodge(delta: float) -> void:
 		if l.age > 0.8 and l.age < 1.15 and d < 11.0 and invuln <= 0.0:
 			_hurt()
 	lasers = lasers.filter(func(l): return l.age < 1.15)
+	for z in zones:
+		z.age += delta
+		if z.get("kind", "") == "libro":
+			z.r = lerpf(74.0, 12.0, clampf(z.age / 0.9, 0.0, 1.0))
+		if z.age > 0.85 and z.age < 1.1 and soul.distance_to(z.p) < z.r and invuln <= 0.0:
+			_hurt()
+	zones = zones.filter(func(z): return z.age < 1.1)
 	if Game.party.all(func(m): return m.hp <= 0):
 		finished.emit(false, false)
 		set_process(false)
 	elif timer <= 0.0:
 		bullets.clear()
 		lasers.clear()
+		zones.clear()
 		_new_turn()
+
+
+func _heal_weakest(amount: int) -> void:
+	var alive: Array = Game.party.filter(func(m): return m.hp > 0 and m.hp < m.max)
+	Game.sfx("heal")
+	if alive.is_empty():
+		tp = minf(tp + 4.0, 100.0)
+		return
+	alive.sort_custom(func(a, b): return float(a.hp) / a.max < float(b.hp) / b.max)
+	var m: Dictionary = alive[0]
+	m.hp = mini(m.hp + amount, m.max)
+	_pop(Vector2(110, 80 + Game.party.find(m) * 72), "+%d" % amount, Color("7dff9a"))
 
 
 func _make(p: Vector2, v: Vector2, kind := "normale") -> Dictionary:
@@ -621,6 +798,70 @@ func _spawn() -> void:
 	var left := ARENA.position.x - 24
 	var right := ARENA.end.x + 24
 	match skill:
+		"pioggia_cura":
+			spawn = 0.18
+			count += 1
+			var good := count % 7 == 0
+			_bullet(Vector2(_rx(), ARENA.position.y - 20), Vector2(0, 75.0 if good else randf_range(95, 135)), "verde" if good else "normale")
+		"bicolore":
+			spawn = 1.15
+			count += 1
+			var color := "azzurro" if count % 2 == 0 else "arancio"
+			for i in 10:
+				_bullet(Vector2(right, ARENA.position.y + 8 + i * 16), Vector2(-95, 0), color)
+		"griglia":
+			spawn = 1.25
+			count += 1
+			var flat := count % 2 == 0
+			var base: float = soul.y if flat else soul.x
+			for k in [-36.0, 0.0, 36.0]:
+				if k != 0.0 or count % 3 != 0:
+					lasers.append({"flat": flat, "at": base + k, "age": 0.0})
+		"doppia_spirale":
+			spawn = 0.17
+			spiral += 0.36
+			for k in 2:
+				var dir := Vector2.from_angle(spiral + PI * k)
+				_bullet(c + dir * 14.0, dir * 72.0)
+		"girandola":
+			spawn = 99.0
+			var spin := 0.9 if randf() < 0.5 else -0.9
+			for arm in 4:
+				for i in range(2, 8):
+					var b := _make(c, Vector2.ZERO, "braccio")
+					b.merge({"pivot": c, "base": TAU * arm / 4.0 + PI / 4.0, "r": i * 13.0, "spin": spin})
+					b.p = c + Vector2.from_angle(b.base) * b.r
+					bullets.append(b)
+			soul = c + Vector2(0, -55)
+		"meteore":
+			spawn = 0.75
+			var x := _rx()
+			_bullet(Vector2(x + 50, ARENA.position.y - 30), Vector2(-45, 140), "meteora")
+		"serpente":
+			# Dieci colpi sulla stessa rotta formano un serpente, poi una pausa.
+			count += 1
+			spawn = 0.1 if count % 10 != 0 else 0.7
+			var y: float = [ARENA.position.y + 40, c.y, ARENA.end.y - 40][(count - 1) / 10 % 3]
+			_bullet(Vector2(left, y), Vector2(105, 0), "onda")
+		"zone":
+			spawn = 0.55
+			zones.append({"p": soul, "r": 24.0, "age": 0.0})
+			zones.append({"p": Vector2(_rx(), _ry()), "r": 30.0, "age": 0.0})
+		"salto_pali":
+			spawn = 1.05
+			count += 1
+			for i in (2 if count % 3 == 0 else 1):
+				_bullet(Vector2(right + i * 2, ARENA.end.y - 7 - i * 11), Vector2(-105, 0))
+		"salto_alto":
+			spawn = 1.0
+			count += 1
+			if count % 3 == 0:
+				# Sbarra alta: restare a terra.
+				for i in 7:
+					_bullet(Vector2(right, ARENA.position.y + 8 + i * 17), Vector2(-100, 0))
+			else:
+				for i in 2:
+					_bullet(Vector2(right, ARENA.end.y - 7 - i * 11), Vector2(-100, 0))
 		"pioggia":
 			spawn = 0.2
 			_bullet(Vector2(_rx(), ARENA.position.y - 20), Vector2(0, randf_range(90, 140)))
@@ -655,6 +896,56 @@ func _spawn() -> void:
 		"rimbalzo":
 			spawn = 0.8
 			_bullet(Vector2(_rx(), ARENA.position.y + 4), Vector2([-80.0, 80.0].pick_random(), 90), "rimbalzo")
+		"risacca":
+			spawn = 1.25
+			count += 1
+			var direction := 1.0 if count % 2 == 0 else -1.0
+			var start_x: float = left if direction > 0.0 else right
+			for i in 4:
+				var y := ARENA.position.y + 25.0 + i * 36.0
+				var wave := _make(Vector2(start_x, y), Vector2(direction * 82.0, 0), "marea")
+				wave.merge({"base_y": y, "phase": i * 1.1 + count * 0.25, "amplitude": 16.0})
+				bullets.append(wave)
+		"canto":
+			spawn = 0.48
+			count += 1
+			var direction := 1.0 if count % 2 == 0 else -1.0
+			var y: float = [ARENA.position.y + 28.0, ARENA.get_center().y, ARENA.end.y - 28.0][(count - 1) % 3]
+			var start_x: float = left if direction > 0.0 else right
+			var note := _make(Vector2(start_x, y), Vector2(direction * 105.0, 0), "canto")
+			note.merge({"base_y": y, "phase": count * 0.8, "amplitude": 15.0})
+			bullets.append(note)
+		"chele":
+			spawn = 1.8
+			claws.append({"target": soul, "age": 0.0, "closed": false})
+		"libro":
+			spawn = 2.2
+			zones.append({"p": soul, "r": 74.0, "age": 0.0, "kind": "libro"})
+		"talpe":
+			spawn = 2.0
+			for side in [-1.0, 1.0]:
+				var x := ARENA.position.x + 22.0 if side < 0.0 else ARENA.end.x - 22.0
+				burrowers.append({"p": Vector2(x, ARENA.end.y + 8.0), "target": soul, "age": 0.0, "shot": false})
+		"prisma":
+			spawn = 1.5
+			var crystal := Vector2(_rx(), ARENA.position.y - 16.0)
+			var aim := soul + Vector2(randf_range(-18.0, 18.0), randf_range(-12.0, 12.0))
+			_bullet(crystal, crystal.direction_to(aim) * 78.0, "rifrazione")
+		"coralli":
+			spawn = 1.65
+			var hole := clampi(roundi((soul.x - ARENA.position.x) / 24.0), 0, 6)
+			var y := clampf(soul.y + randf_range(-12.0, 12.0), ARENA.position.y + 18.0, ARENA.end.y - 18.0)
+			for i in 7:
+				if i != hole:
+					var p := Vector2(ARENA.position.x + 14.0 + i * 24.0, y)
+					zones.append({"p": p, "r": 15.0, "age": 0.0, "kind": "corallo"})
+		"eclissi":
+			spawn = 1.45
+			for i in 3:
+				var shadow_point := soul + Vector2.from_angle(TAU * i / 3.0 + spiral) * 38.0
+				shadow_point = shadow_point.clamp(ARENA.position + Vector2(18, 18), ARENA.end - Vector2(18, 18))
+				zones.append({"p": shadow_point, "r": 23.0, "age": 0.0, "kind": "ombra"})
+			spiral += 0.35
 		"inseguitori":
 			spawn = 0.9
 			_bullet(Vector2(_rx(), ARENA.position.y - 24), Vector2(0, 60), "segue")
@@ -773,7 +1064,7 @@ func _hurt() -> void:
 	for x in alive:
 		if x.get("taunt", false):
 			m = x
-	var dmg := hit_power
+	var dmg := maxi(roundi(hit_power * Game.DAMAGE_SCALE[Game.difficulty]), 1)
 	if m.get("guard", false):
 		dmg = int(dmg * 0.5)
 	if shield:
@@ -842,6 +1133,11 @@ func _draw() -> void:
 	for q in parts:
 		draw_rect(Rect2(q.p.round(), Vector2(4, 4)), Color(q.col, 1.0 - q.age / 0.8))
 	_draw_tp()
+	if Game.flags.has("famiglio"):
+		var pet := Vector2(46, 280 + sin(t * 3.0) * 6.0)
+		draw_circle(pet, 13, Color(0.6, 0.95, 1, 0.22))
+		draw_circle(pet, 6, Color("bff6ff"))
+	_draw_sync()
 	_draw_party()
 	_draw_textbox()
 	if state == S.DODGE:
@@ -869,6 +1165,17 @@ func _draw_tp() -> void:
 	var h := 178.0 * tp / 100.0
 	draw_rect(Rect2(11, 233 - h, 14, h), Color("ffd34d") if tp >= 100.0 else Color("ff8a2a"))
 	Game.text(self, Vector2(8, 258), "%d%%" % int(tp), Color.WHITE)
+
+
+func _draw_sync() -> void:
+	draw_rect(Rect2(32, 52, 10, 184), Color.WHITE)
+	draw_rect(Rect2(34, 55, 6, 178), Color("10263a"))
+	var h := 178.0 * sync / 100.0
+	var col := Color("8cecff")
+	if sync >= 100.0:
+		col = col.lerp(Color.WHITE, 0.5 + 0.5 * sin(t * 8.0))
+	draw_rect(Rect2(34, 233 - h, 6, h), col)
+	Game.text(self, Vector2(30, 46), "SIN", Color("8cecff"), 13)
 
 
 func _draw_party() -> void:
@@ -937,7 +1244,12 @@ func _draw_textbox() -> void:
 			if foe_kind == "Sentinella del Cuore":
 				Game.text(self, Vector2(28, 458), "CUORE FERMO · ← / → oppure A / D: ruota lo scudo", Color("8cecff"), 15)
 			else:
-				Game.text(self, Vector2(28, 458), "AZZURRO = stai fermo.   X: muovi piano", Color.GRAY, 15)
+				var help := "AZZURRO: fermo  ARANCIO: muoviti  VERDE: cura  Z: scatto  X: piano"
+				if skill.begins_with("salto"):
+					help = "GRAVITÀ! SU: salta (tieni per saltare alto)   Z: scatto"
+				if special != null:
+					help = Modi.HELP[skill]
+				Game.text(self, Vector2(28, 458), help, Color.GRAY, 14)
 
 
 func _draw_arena() -> void:
@@ -949,10 +1261,55 @@ func _draw_arena() -> void:
 		draw_set_transform(Vector2.ZERO)
 		return
 	Game.box(self, ARENA, Color("00c040"))
+	if special != null:
+		special.draw()
+		return
 	for l in lasers:
 		_draw_laser(l)
+	for z in zones:
+		var zone_kind: String = str(z.get("kind", ""))
+		if zone_kind == "libro":
+			if z.age < 0.85:
+				var page_rect := Rect2(z.p - Vector2(z.r, z.r * 0.68), Vector2(z.r * 2.0, z.r * 1.36))
+				draw_rect(page_rect, Color("d7c6a0", 0.72), false, 3.0)
+				draw_line(Vector2(z.p.x, page_rect.position.y), Vector2(z.p.x, page_rect.end.y), Color("f5e8ca"), 2.0)
+				draw_line(page_rect.position + Vector2(5, 6), Vector2(z.p.x - 4, z.p.y), Color("e9ddb9", 0.7), 1.0)
+				draw_line(Vector2(z.p.x + 4, z.p.y), page_rect.end - Vector2(5, 6), Color("e9ddb9", 0.7), 1.0)
+			else:
+				var closed_book := Rect2(z.p - Vector2(15, 10), Vector2(30, 20))
+				draw_rect(closed_book, Color("8a2533"))
+				draw_rect(closed_book, Color("f5e8ca"), false, 2.0)
+				draw_line(Vector2(z.p.x - 9, z.p.y), Vector2(z.p.x + 9, z.p.y), Color("d7c6a0"), 2.0)
+		elif zone_kind == "ombra":
+			if z.age < 0.85:
+				draw_circle(z.p, z.r, Color("7c5ac8", 0.18))
+				draw_arc(z.p, z.r, -PI / 2.0, -PI / 2.0 + TAU * z.age / 0.85, 32, Color("c29bff"), 2.0)
+			else:
+				draw_circle(z.p, z.r, Color("211536", 0.88))
+				draw_arc(z.p, z.r, 0.0, TAU, 24, Color("a987ff"), 2.0)
+		else:
+			var coral_zone: bool = zone_kind == "corallo"
+			var warning_color: Color = Color("6cf0d8") if coral_zone else Color("ff5566")
+			if z.age < 0.85:
+				draw_circle(z.p, z.r, Color(warning_color, 0.16))
+				draw_arc(z.p, z.r, -PI / 2.0, -PI / 2.0 + TAU * z.age / 0.85, 32, warning_color, 2.0)
+			else:
+				draw_circle(z.p, z.r, Color("b4fff0") if coral_zone else Color("ffd34d"))
+				if coral_zone:
+					for i in 4:
+						var spike: Vector2 = Vector2.from_angle(TAU * i / 4.0) * z.r
+						draw_line(z.p, z.p + spike, Color("55cbbd"), 3.0)
+	for claw in claws:
+		_draw_claw_pair(claw)
+	for mole in burrowers:
+		_draw_burrower(mole)
 	if invuln <= 0.0 or fmod(t, 0.2) < 0.1:
 		_draw_cursor(soul)
+		if skill.begins_with("salto") and foe_kind != "Sentinella del Cuore":
+			draw_arc(soul, 11.0, 0, TAU, 16, Color("c870ff"), 2.0)
+	if dash_time > 0.0:
+		for i in range(1, 4):
+			draw_circle(soul - dash_dir * i * 9.0, 6.0 - i, Color(1, 0.83, 0.3, 0.5 - i * 0.12))
 	if foe_kind == "Sentinella del Cuore":
 		_draw_sentinel_shield()
 	for b in bullets:
@@ -970,6 +1327,38 @@ func _draw_sentinel_shield() -> void:
 	draw_arc(soul, 23.0, start_angle, end_angle, 18, Color("246b91"), 11.0)
 	draw_arc(soul, 23.0, start_angle, end_angle, 18, Color("8cecff"), 5.0)
 	draw_line(soul + forward * 13.0, soul + forward * 30.0, Color("e8fbff"), 3.0)
+
+
+func _draw_claw_pair(claw: Dictionary) -> void:
+	var progress: float = clampf(claw.age / 0.82, 0.0, 1.0)
+	var target: Vector2 = claw.target
+	var left := Vector2(lerpf(ARENA.position.x + 8.0, target.x - 14.0, progress), target.y)
+	var right := Vector2(lerpf(ARENA.end.x - 8.0, target.x + 14.0, progress), target.y)
+	var color: Color = Color("ff6c5e") if claw.age >= 0.82 else Color("f0b65e")
+	draw_arc(target, 24.0, 0.0, TAU, 24, Color(color, 0.55), 2.0)
+	_draw_claw(left, 1.0, color)
+	_draw_claw(right, -1.0, color)
+
+
+func _draw_claw(at: Vector2, facing: float, color: Color) -> void:
+	var joint := at + Vector2(facing * 12.0, 0.0)
+	draw_line(at, joint, Color("8c4c43"), 10.0)
+	draw_line(at + Vector2(0, -4), joint, color, 6.0)
+	draw_circle(at, 8.0, Color("c47755"))
+	draw_line(joint, joint + Vector2(facing * 10.0, -8.0), color, 4.0)
+	draw_line(joint, joint + Vector2(facing * 10.0, 8.0), color, 4.0)
+
+
+func _draw_burrower(mole: Dictionary) -> void:
+	var at: Vector2 = mole.p
+	draw_rect(Rect2(at + Vector2(-13, -2), Vector2(26, 4)), Color(0, 0, 0, 0.3))
+	draw_circle(at + Vector2(0, -8), 11.0, Color("62432f"))
+	draw_circle(at + Vector2(0, -7), 8.0, Color("a8794e"))
+	draw_colored_polygon(PackedVector2Array([at + Vector2(5, -12), at + Vector2(15, -8), at + Vector2(5, -4)]), Color("c79a65"))
+	draw_circle(at + Vector2(2, -10), 1.5, Color("fff0c4"))
+	for i in 3:
+		var dirt := at + Vector2(-13 + i * 12, -1 - absf(sin(t * 10.0 + i)) * 3.0)
+		draw_circle(dirt, 2.0, Color("b18a61"))
 
 
 func _draw_laser(l: Dictionary) -> void:
@@ -1003,6 +1392,33 @@ func _poly(points: Array, col: Color) -> void:
 
 
 func _draw_bullet(b: Dictionary) -> void:
+	if b.kind == "verde":
+		draw_circle(b.p, 8.0, Color(0.3, 1, 0.5, 0.25))
+		draw_rect(Rect2(b.p - Vector2(2, 7), Vector2(4, 14)), Color("4dff88"))
+		draw_rect(Rect2(b.p - Vector2(7, 2), Vector2(14, 4)), Color("4dff88"))
+		return
+	if b.kind == "canto":
+		draw_circle(b.p, 6.0, Color("9cf8df"))
+		draw_circle(b.p + Vector2(-2, -2), 2.0, Color.WHITE)
+		draw_line(b.p + Vector2(4, -2), b.p + Vector2(4, -14), Color("cafff1"), 2.0)
+		draw_line(b.p + Vector2(4, -14), b.p + Vector2(10, -11), Color("cafff1"), 2.0)
+		draw_arc(b.p, 11.0 + sin(t * 6.0 + b.age * 3.0) * 2.0, -0.8, 0.8, 12, Color("79d6ef", 0.8), 1.5)
+		return
+	if b.kind == "terra":
+		draw_colored_polygon(PackedVector2Array([b.p + Vector2(-7, 2), b.p + Vector2(-4, -5), b.p + Vector2(2, -7), b.p + Vector2(7, -1), b.p + Vector2(4, 5), b.p + Vector2(-3, 6)]), Color("9b7045"))
+		draw_circle(b.p + Vector2(-2, -2), 1.5, Color("d2aa70"))
+		return
+	if b.kind == "marea":
+		draw_arc(b.p, 8.0, 0.0, TAU, 16, Color("75e8dc"), 2.5)
+		draw_line(b.p + Vector2(-9, 0), b.p + Vector2(9, 0), Color("c5fff4"), 2.0)
+		return
+	if b.kind in ["rifrazione", "prisma"]:
+		var size := 9.0 if b.kind == "rifrazione" else 6.0
+		draw_colored_polygon(PackedVector2Array([b.p + Vector2(0, -size), b.p + Vector2(size, 0), b.p + Vector2(0, size), b.p + Vector2(-size, 0)]), Color("c89bff"))
+		draw_line(b.p + Vector2(-2, -size / 2.0), b.p + Vector2(3, size / 2.0), Color("f5edff"), 1.5)
+		return
+	if b.kind == "arancio":
+		draw_arc(b.p, 9.0, 0, TAU, 16, Color("ff9a1a"), 2.0)
 	var blue: bool = b.kind == "azzurro"
 	var v: Vector2 = b.v
 	var heading := v.angle() if v != Vector2.ZERO else PI / 2.0
@@ -1010,9 +1426,9 @@ func _draw_bullet(b: Dictionary) -> void:
 	var who_: String = b.who
 	var angle := 0.0
 	match who_:
-		"Goccia", "Pipistrello": angle = heading - PI / 2.0
+		"Goccia", "Pipistrello", "Granchio di Sale": angle = heading - PI / 2.0
 		"Talpone", "Tomo", "Archivista": angle = spin
-		"Ragno", "Custode": angle = spin * 0.3
+		"Ragno", "Custode", "Medusa di Vetro": angle = spin * 0.3
 		"Sentinella del Cuore": angle = heading - PI / 2.0
 	var pulse := 1.0
 	if b.kind == "bomba":
@@ -1020,7 +1436,8 @@ func _draw_bullet(b: Dictionary) -> void:
 		draw_arc(b.p, 12.0 * pulse, 0, TAU, 20, Color("ff5533"), 1.5)
 	elif b.kind == "segue":
 		draw_arc(b.p, 11.0, 0, TAU, 20, Color("ff66aa"), 1.5)
-	var tint := func(c: Color) -> Color: return Color("33ccff") if blue else c
+	var orange: bool = b.kind == "arancio"
+	var tint := func(c: Color) -> Color: return Color("33ccff") if blue else (Color("ff9a1a") if orange else c)
 	draw_set_transform(b.p, angle, Vector2(pulse, pulse))
 	match who_:
 		"Goccia": # goccia d'inchiostro
@@ -1065,6 +1482,15 @@ func _draw_bullet(b: Dictionary) -> void:
 			draw_line(Vector2(0, -10), Vector2(0, 2), tint.call(Color("b07a45")), 3.0)
 			draw_line(Vector2(-4, -10), Vector2(4, -10), tint.call(Color("b07a45")), 3.0)
 			_poly([Vector2(-6, 1), Vector2(6, 1), Vector2(5, 7), Vector2(0, 11), Vector2(-5, 7)], tint.call(Color("c7ced8")))
+		"Granchio di Sale":
+			_poly([Vector2(-6, -6), Vector2(0, -10), Vector2(6, -6), Vector2(6, 5), Vector2(0, 9), Vector2(-6, 5)], tint.call(Color("72d6c3")))
+			for d in [-1.0, 1.0]:
+				draw_line(Vector2(d * 5, 3), Vector2(d * 10, 8), tint.call(Color("347e80")), 2.0)
+				draw_circle(Vector2(d * 10, -5), 4, tint.call(Color("ffe36b")))
+		"Medusa di Vetro":
+			_poly([Vector2(0, -11), Vector2(8, -3), Vector2(6, 5), Vector2(0, 9), Vector2(-6, 5), Vector2(-8, -3)], tint.call(Color("c89bff")))
+			for d in [-1.0, 0.0, 1.0]:
+				draw_line(Vector2(d * 5, 5), Vector2(d * 7, 11 + sin(t * 12.0 + d) * 2.0), tint.call(Color("c89bff")), 1.5)
 		_: # Custode: stelle di cera spenta
 			var star: Array = []
 			for i in 8:
